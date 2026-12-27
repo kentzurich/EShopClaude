@@ -1,4 +1,5 @@
-﻿Microsoft Visual Studio Solution File, Format Version 12.00
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.8.0.0
 MinimumVisualStudioVersion = 17.8.0.0
@@ -9,6 +10,8 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EShopClaude.ApiService", "EShopClaude.ApiService\EShopClaude.ApiService.csproj", "{63053B42-5C1D-41CE-9EC9-9BCEADE28BE1}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EShopClaude.Web", "EShopClaude.Web\EShopClaude.Web.csproj", "{3BAD4206-40AD-43ED-8260-11ED3684C10E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EShopClaude.Tests", "EShopClaude.Tests\EShopClaude.Tests.csproj", "{F21FA25D-0170-4876-9BD8-C2B491E17E47}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -32,6 +35,10 @@ Global
 		{3BAD4206-40AD-43ED-8260-11ED3684C10E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3BAD4206-40AD-43ED-8260-11ED3684C10E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3BAD4206-40AD-43ED-8260-11ED3684C10E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F21FA25D-0170-4876-9BD8-C2B491E17E47}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F21FA25D-0170-4876-9BD8-C2B491E17E47}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F21FA25D-0170-4876-9BD8-C2B491E17E47}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F21FA25D-0170-4876-9BD8-C2B491E17E47}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
