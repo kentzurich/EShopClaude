@@ -8,6 +8,7 @@ How our team and Claude Code both work on this repository. Commands, architectur
 - A spec changes exactly one microservice and its own AppHost registration.
 - `main` always builds and runs. Every merge leaves a working solution.
 - Every spec is self-contained, so a fresh session only needs to read that one file.
+- A spec's Definition of Done lists checks you can run, each with the exact command or request and the expected result. "It works" is not a definition of done.
 
 ## Branches and merges
 
@@ -32,10 +33,10 @@ _agenticdev/
 ```
 
 - Specs live in `_agenticdev/microservices/<service>/NN-<short-name>.md`.
-- Specs are numbered per service and are never renumbered.
+- Specs are numbered per service in build order. Once a spec is merged, its number never changes.
 - Every spec follows `_agenticdev/templates/spec-template.md`.
 - To write a new spec, copy the [spec template](templates/spec-template.md) and fill in every section.
-- `_agenticdev/microservices/README.md` holds the status table for all specs.
+- `_agenticdev/microservices/README.md` holds the status table for all specs. Update it in the same change as any spec that is added, split or renamed.
 
 ## The cycle, per spec
 

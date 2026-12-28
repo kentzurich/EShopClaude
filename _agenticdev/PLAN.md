@@ -30,44 +30,39 @@ This plan sets the build order. [PROJECT.md](PROJECT.md) remains the source for 
 - Verify: build; all resources are healthy in the dashboard; pgAdmin opens and lists both databases; `redis-cli ping` answers.
 - The APIs are not connected to their stores yet. Steps 2.2, 3.2 and 3.3 each add that wiring.
 
-**2.2 Catalog data and seed** (`feature/catalog-data`)
-- Catalog.Api: add the `Product` entity, the EF Core context, `EnsureCreated` at startup and about eight products if the table is empty.
-- AppHost: `catalog-api` references and waits for `catalogdb`.
-- Touches: Catalog.Api, AppHost
-- Verify: build; pgAdmin shows the products with two-decimal prices; an AppHost restart gives the same set.
+**2.2 Catalog data and seed**
+- Now part of step 3.1.
 
 ## 3. Microservices
 
-**3.1 Catalog.Api endpoints** (`feature/catalog-api`)
-- Add `GET /products`, ordered by ID, and `GET /products/{id}`.
-- Touches: Catalog.Api
-- Verify: build; HTTP checks return the list, one product, and 404 for an unknown ID.
+Build the services in this order, and each service's specs in number order. The specs hold the scope and checks, with one branch per spec. Branch names and status are in the [specs README](microservices/README.md).
 
-**3.2 Ordering.Api** (`feature/ordering-api`)
-- Add the order and order line entities, the EF Core context and `EnsureCreated`.
-- Add `POST /orders`, where the server sets the ID, UTC date and total, and `GET /orders/{id}`.
-- AppHost: `ordering-api` references and waits for `orderingdb`.
-- Touches: Ordering.Api, AppHost
-- Verify: build; POST returns 201 and an ID; GET returns the same lines and correct total; an unknown ID gives 404; pgAdmin shows the rows.
+**3.1 Catalog.Api**
+- Owns: the products, their seed data and read-only access to them.
+- Specs in [microservices/catalog-api/](microservices/catalog-api/):
+  - `01-product-store.md`
+  - `02-seed-products.md`
+  - `03-list-products.md`
+  - `04-get-product.md`
 
-**3.3 Basket.Api storage** (`feature/basket-api`)
-- Store baskets as JSON through `IDistributedCache`, key `basket:{userId}`, product IDs and quantities only, no expiry.
-- Add `POST /baskets/{userId}/items` and `DELETE /baskets/{userId}/items/{productId}`.
-- AppHost: `basket-api` references and waits for `redis`.
-- Touches: Basket.Api, AppHost
-- Verify: build; both return 204; adding twice gives quantity 2 in Redis (checked with `redis-cli`); deleting a missing line still gives 204.
+**3.2 Ordering.Api**
+- Owns: the orders, including the names and prices copied at checkout.
+- Specs in [microservices/ordering-api/](microservices/ordering-api/):
+  - `01-order-store.md`
+  - `02-create-order.md`
+  - `03-get-order.md`
+
+**3.3 Basket.Api**
+- Owns: the baskets and the checkout flow.
+- Specs in [microservices/basket-api/](microservices/basket-api/):
+  - `01-add-item.md`
+  - `02-remove-item.md`
+  - `03-view-basket.md`
+  - `04-checkout.md`
 
 ## 4. Service communication (Basket.Api)
 
-**4.1 Basket to Catalog** (`feature/basket-view`)
-- Add a typed Catalog client using service discovery, and `GET /baskets/{userId}` with current names, prices and total.
-- Touches: Basket.Api
-- Verify: build; HTTP checks cover a filled basket and an unknown user (empty basket); the trace shows one Catalog call per line.
-
-**4.2 Checkout** (`feature/checkout`)
-- Add a typed Ordering client and `POST /baskets/{userId}/checkout`: load basket, get current prices, create order, then delete the basket.
-- Touches: Basket.Api
-- Verify: build; checkout returns an order ID, the order is readable and the basket is empty; an empty basket gives 400; with Ordering stopped, checkout fails and the basket stays; one trace spans Basket, Catalog and Ordering.
+Now part of step 3.3, in specs `03-view-basket.md` and `04-checkout.md`.
 
 ## 5. Storefront (Web)
 
@@ -102,5 +97,4 @@ All pages use static server rendering, and every action is a form post followed 
 ## Notes
 
 - **Build order:** `PROJECT.md` section 10 builds each page with its service. This plan replaces that order: the storefront pages come after all the services.
-- **Basket split:** viewing a basket needs Catalog, so `GET /baskets/{userId}` is in step 4.1, not 3.3.
 - **Automated tests:** the only test arrives in 6.1, as `PROJECT.md` specifies. Until then, steps rely on builds and manual checks.
