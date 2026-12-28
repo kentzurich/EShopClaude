@@ -32,6 +32,9 @@ app.MapGet("/", () => "Catalog API is running.");
 
 app.MapGet("/products", (CatalogDbContext db) => db.Products.OrderBy(p => p.Id).ToListAsync());
 
+app.MapGet("/products/{id:int}", async (int id, CatalogDbContext db) =>
+    await db.Products.FindAsync(id) is { } product ? Results.Ok(product) : Results.NotFound());
+
 app.MapDefaultEndpoints();
 
 app.Run();

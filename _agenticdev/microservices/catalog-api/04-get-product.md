@@ -1,6 +1,6 @@
 # catalog-api 04: Get product
 
-**Status:** Not started
+**Status:** Done
 
 ## Goal
 
@@ -17,8 +17,8 @@ Let callers get one product by its ID. Basket.Api needs this to look up the curr
 
 ## Scope
 
-- [ ] `GET /products/{id}` returns `200` with one product, in the same shape as the list.
-- [ ] An unknown ID returns `404`.
+- [x] `GET /products/{id}` returns `200` with one product, in the same shape as the list.
+- [x] An unknown ID returns `404`.
 
 ## Response
 
@@ -51,12 +51,12 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] `curl.exe -i http://localhost:5471/products/1` returns `200`, `Content-Type: application/json` and the same data as the product with ID 1 in `curl.exe http://localhost:5471/products`.
-- [ ] `curl.exe -i http://localhost:5471/products/9999` returns `404`.
-- [ ] `curl.exe -i http://localhost:5471/products/abc` returns `404`.
-- [ ] `curl.exe -i http://localhost:5471/products` still returns `200` and all eight products.
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] `curl.exe -i http://localhost:5471/products/1` returns `200`, `Content-Type: application/json` and the same data as the product with ID 1 in `curl.exe http://localhost:5471/products`.
+- [x] `curl.exe -i http://localhost:5471/products/9999` returns `404`.
+- [x] `curl.exe -i http://localhost:5471/products/abc` returns `404`.
+- [x] `curl.exe -i http://localhost:5471/products` still returns `200` and all eight products.
 
 ## References
 
