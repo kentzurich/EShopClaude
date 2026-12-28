@@ -7,7 +7,7 @@ These specs replace steps 2.2, 3.1, 3.2, 3.3, 4.1 and 4.2 of [PLAN.md](../PLAN.m
 | Service | Spec | Branch | Status |
 |---|---|---|---|
 | catalog-api | [01: Product store](catalog-api/01-product-store.md) | `feature/catalog-api-01-product-store` | Done |
-| catalog-api | [02: Seed products](catalog-api/02-seed-products.md) | `feature/catalog-api-02-seed-products` | Not started |
+| catalog-api | [02: Seed products](catalog-api/02-seed-products.md) | `feature/catalog-api-02-seed-products` | Done |
 | catalog-api | [03: List products](catalog-api/03-list-products.md) | `feature/catalog-api-03-list-products` | Not started |
 | catalog-api | [04: Get product](catalog-api/04-get-product.md) | `feature/catalog-api-04-get-product` | Not started |
 | ordering-api | [01: Order store](ordering-api/01-order-store.md) | `feature/ordering-api-01-order-store` | Not started |
