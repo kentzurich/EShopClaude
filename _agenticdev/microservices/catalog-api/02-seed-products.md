@@ -1,6 +1,6 @@
 # catalog-api 02: Seed products
 
-**Status:** Not started
+**Status:** Done
 
 ## Goal
 
@@ -18,8 +18,8 @@ Fill the catalog at startup, so that every run of the demo begins with the same 
 
 ## Scope
 
-- [ ] About eight products with a name, description and US dollar price.
-- [ ] Add them at startup, only if the table is empty.
+- [x] About eight products with a name, description and US dollar price.
+- [x] Add them at startup, only if the table is empty.
 
 ## Seed data
 
@@ -61,12 +61,12 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the SQL in pgAdmin's Query Tool, connected to `catalogdb`.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] `curl.exe -i http://localhost:5471/health` returns `200` and `Healthy`.
-- [ ] `SELECT "Id", "Name", "Description", "Price" FROM "Products" ORDER BY "Id";` returns exactly the eight rows of the seed data, with IDs 1 to 8 and two-decimal prices.
-- [ ] After restarting only `catalog-api` from the dashboard, `SELECT count(*) FROM "Products";` still returns `8`.
-- [ ] After stopping the AppHost with Ctrl+C and running it again, the same query returns the same eight rows with the same IDs.
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] `curl.exe -i http://localhost:5471/health` returns `200` and `Healthy`.
+- [x] `SELECT "Id", "Name", "Description", "Price" FROM "Products" ORDER BY "Id";` returns exactly the eight rows of the seed data, with IDs 1 to 8 and two-decimal prices.
+- [x] After restarting only `catalog-api` from the dashboard, `SELECT count(*) FROM "Products";` still returns `8`.
+- [x] After stopping the AppHost with Ctrl+C and running it again, the same query returns the same eight rows with the same IDs.
 
 ## References
 

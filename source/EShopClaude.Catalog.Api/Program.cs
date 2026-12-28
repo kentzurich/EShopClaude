@@ -11,10 +11,17 @@ builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
-// Create the tables before the app accepts requests.
+// Create and seed the tables before the app accepts requests.
 using (var scope = app.Services.CreateScope())
 {
-    scope.ServiceProvider.GetRequiredService<CatalogDbContext>().Database.EnsureCreated();
+    var db = scope.ServiceProvider.GetRequiredService<CatalogDbContext>();
+    db.Database.EnsureCreated();
+
+    if (!db.Products.Any())
+    {
+        db.Products.AddRange(ProductSeed.Products);
+        db.SaveChanges();
+    }
 }
 
 // Configure the HTTP request pipeline.
