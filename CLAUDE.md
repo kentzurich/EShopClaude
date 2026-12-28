@@ -25,7 +25,7 @@ aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj
 dotnet run --project source/EShopClaude.AppHost    # without the Aspire CLI
 ```
 
-`EShopClaude.Tests` currently contains no tests. The spec calls for a single end-to-end test (plan step 6.1) and no unit tests. Docker is required to run the app once the PostgreSQL and Redis resources exist, and for that test.
+`EShopClaude.Tests` currently contains no tests. The spec calls for a single end-to-end test (plan step 6.1) and no unit tests. Docker is required to run the app and for that test.
 
 ## Architecture
 
@@ -51,7 +51,7 @@ All projects target `net10.0`. Keep Aspire package versions in line with the App
 
 ## Current state
 
-As of commit `d0ecb86`, the three APIs are skeletons with only a `/` endpoint and health checks. These points differ from the docs:
+The three APIs are skeletons with only a `/` endpoint and health checks. Plan step 2.1 is done: the AppHost runs `postgres` (with pgAdmin, `catalogdb` and `orderingdb`) and `redis`, and the APIs have the client packages but no code that uses them. Steps 2.2, 3.2 and 3.3 connect each API to its store. These points differ from the docs:
 
 - The API projects are named `EShopClaude.Catalog.Api`, `EShopClaude.Basket.Api` and `EShopClaude.Ordering.Api`, not the short names in `PROJECT.md`.
 - Parts of plan steps 1.1 and 1.2 are still open: the Counter page remains, `ServiceDefaults` still retries unsafe HTTP methods (which could create duplicate orders), and the AppHost has no `WithReference`/`WaitFor` wiring.

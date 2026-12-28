@@ -1,5 +1,11 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
+var postgres = builder.AddPostgres("postgres").WithPgAdmin();
+postgres.AddDatabase("catalogdb");
+postgres.AddDatabase("orderingdb");
+
+builder.AddRedis("redis");
+
 builder.AddDotnetProject("catalog-api", "../EShopClaude.Catalog.Api/EShopClaude.Catalog.Api.csproj")
     .WithHttpHealthCheck("/health");
 

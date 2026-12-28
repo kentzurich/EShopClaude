@@ -22,14 +22,18 @@ This plan sets the build order. [PROJECT.md](PROJECT.md) remains the source for 
 ## 2. Data persistence
 
 **2.1 Add the data resources** (`feature/data-resources`)
-- AppHost: add `postgres` with pgAdmin, `catalogdb` and `orderingdb`, plus `redis`. Use no data volumes.
-- AppHost: each API references and waits for only its own store.
-- Touches: AppHost
-- Verify: build; all resources are healthy in the dashboard; pgAdmin opens and lists both databases.
+- **2.1.1 PostgreSQL:** AppHost: add `Aspire.Hosting.PostgreSQL` and the `postgres` server with pgAdmin, `catalogdb` and `orderingdb`. Use no data volume.
+- **2.1.2 Redis:** AppHost: add `Aspire.Hosting.Redis` and the `redis` resource. Use no data volume.
+- **2.1.3 Client packages:** add package references only, no code: `Aspire.Npgsql.EntityFrameworkCore.PostgreSQL` in Catalog.Api and Ordering.Api, `Aspire.StackExchange.Redis.DistributedCaching` in Basket.Api.
+- **2.1.4 Verify:** run the checks below.
+- Touches: AppHost, Catalog.Api, Ordering.Api, Basket.Api
+- Verify: build; all resources are healthy in the dashboard; pgAdmin opens and lists both databases; `redis-cli ping` answers.
+- The APIs are not connected to their stores yet. Steps 2.2, 3.2 and 3.3 each add that wiring.
 
 **2.2 Catalog data and seed** (`feature/catalog-data`)
 - Catalog.Api: add the `Product` entity, the EF Core context, `EnsureCreated` at startup and about eight products if the table is empty.
-- Touches: Catalog.Api
+- AppHost: `catalog-api` references and waits for `catalogdb`.
+- Touches: Catalog.Api, AppHost
 - Verify: build; pgAdmin shows the products with two-decimal prices; an AppHost restart gives the same set.
 
 ## 3. Microservices
@@ -42,13 +46,15 @@ This plan sets the build order. [PROJECT.md](PROJECT.md) remains the source for 
 **3.2 Ordering.Api** (`feature/ordering-api`)
 - Add the order and order line entities, the EF Core context and `EnsureCreated`.
 - Add `POST /orders`, where the server sets the ID, UTC date and total, and `GET /orders/{id}`.
-- Touches: Ordering.Api
+- AppHost: `ordering-api` references and waits for `orderingdb`.
+- Touches: Ordering.Api, AppHost
 - Verify: build; POST returns 201 and an ID; GET returns the same lines and correct total; an unknown ID gives 404; pgAdmin shows the rows.
 
 **3.3 Basket.Api storage** (`feature/basket-api`)
 - Store baskets as JSON through `IDistributedCache`, key `basket:{userId}`, product IDs and quantities only, no expiry.
 - Add `POST /baskets/{userId}/items` and `DELETE /baskets/{userId}/items/{productId}`.
-- Touches: Basket.Api
+- AppHost: `basket-api` references and waits for `redis`.
+- Touches: Basket.Api, AppHost
 - Verify: build; both return 204; adding twice gives quantity 2 in Redis (checked with `redis-cli`); deleting a missing line still gives 204.
 
 ## 4. Service communication (Basket.Api)
