@@ -1,6 +1,6 @@
 # catalog-api 01: Product store
 
-**Status:** Not started
+**Status:** Done
 
 ## Goal
 
@@ -18,10 +18,10 @@ Nothing.
 
 ## Scope
 
-- [ ] `Product` entity: `Id` (int), `Name`, `Description`, `Price` (decimal, stored with two decimals).
-- [ ] EF Core context, connected to `catalogdb`.
-- [ ] `EnsureCreated` at startup.
-- [ ] AppHost: `catalog-api` references and waits for `catalogdb`.
+- [x] `Product` entity: `Id` (int), `Name`, `Description`, `Price` (decimal, stored with two decimals).
+- [x] EF Core context, connected to `catalogdb`.
+- [x] `EnsureCreated` at startup.
+- [x] AppHost: `catalog-api` references and waits for `catalogdb`.
 
 ## Data model
 
@@ -63,10 +63,10 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the SQL in pgAdmin's Query Tool, connected to `catalogdb`.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] `curl.exe -i http://localhost:5471/health` returns `200` and `Healthy`.
-- [ ] The table has exactly the four columns of the data model:
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] `curl.exe -i http://localhost:5471/health` returns `200` and `Healthy`.
+- [x] The table has exactly the four columns of the data model:
 
   ```sql
   SELECT column_name, data_type, is_nullable, numeric_precision, numeric_scale
@@ -82,9 +82,9 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   | Name | text | NO | null | null |
   | Price | numeric | NO | 18 | 2 |
 
-- [ ] The table is empty: `SELECT count(*) FROM "Products";` returns `0`.
-- [ ] After stopping the AppHost with Ctrl+C and running it again, the health, column and count checks give the same results.
-- [ ] `Select-String -Path source/EShopClaude.Catalog.Api/appsettings*.json -Pattern ConnectionStrings` prints nothing.
+- [x] The table is empty: `SELECT count(*) FROM "Products";` returns `0`.
+- [x] After stopping the AppHost with Ctrl+C and running it again, the health, column and count checks give the same results.
+- [x] `Select-String -Path source/EShopClaude.Catalog.Api/appsettings*.json -Pattern ConnectionStrings` prints nothing.
 
 ## References
 
