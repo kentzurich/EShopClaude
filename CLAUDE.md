@@ -1,0 +1,59 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Read first
+
+EShopClaude is a deliberately minimal e-commerce demo (products → cart → checkout → order) on Aspire, built spec-first:
+
+- `_agenticdev/PROJECT.md` is the source of truth for scope, API contracts and data shapes. Section 9 lists what is left out on purpose; don't add it.
+- `_agenticdev/PLAN.md` sets the build order, with a branch name and verification for each step. It overrides the build order in `PROJECT.md` section 10.
+
+When two designs both work, choose the one with less code. Each plan step is one feature branch from `master`, and the solution must build before merging.
+
+## Commands
+
+Run from the repository root:
+
+```powershell
+dotnet build source/EShopClaude.sln
+dotnet test source/EShopClaude.sln
+dotnet test source/EShopClaude.sln --filter "FullyQualifiedName~TestName"   # single test
+
+# Run the whole app with the Aspire dashboard
+aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj
+dotnet run --project source/EShopClaude.AppHost    # without the Aspire CLI
+```
+
+`EShopClaude.Tests` currently contains no tests. The spec calls for a single end-to-end test (plan step 6.1) and no unit tests. Docker is required to run the app once the PostgreSQL and Redis resources exist, and for that test.
+
+## Architecture
+
+`EShopClaude.AppHost/AppHost.cs` is the composition root: it defines every resource, its dependencies and its health check. Resource names (`catalog-api`, `basket-api`, `ordering-api`, `webfrontend`) double as service discovery hostnames, for example `https+http://catalog-api`.
+
+Target design (see "Current state" for what exists):
+
+- **Web** (Blazor) calls all three APIs through one typed HTTP client per API. It is the only project with external endpoints.
+- **Basket** (Redis) orchestrates checkout: it reads current names and prices from Catalog, posts the order to Ordering, and deletes the basket only after the order is created. Baskets store product IDs and quantities only, never names or prices.
+- **Catalog** and **Ordering** (EF Core, one PostgreSQL server with separate `catalogdb` and `orderingdb`) call no other service. Orders hold copies of names and prices made at checkout.
+
+Rules that span projects:
+
+- Services communicate by synchronous HTTP only and never read another service's store.
+- Each service defines its own request and response types; there is no shared contracts project.
+- Tables come from `EnsureCreated` at startup, not migrations. Containers have no data volumes, so every run starts fresh.
+- Web pages use static server rendering. Every action is a form post followed by a redirect, forms generated in a loop need unique form names, and output caching is not used.
+- Only Web knows the `"demo"` user constant; the APIs accept any user ID.
+
+`EShopClaude.ServiceDefaults/Extensions.cs` applies OpenTelemetry, service discovery, HTTP resilience and health checks to every service. `/health` and `/alive` are mapped only in Development. Every API uses `AddServiceDefaults()`, `AddProblemDetails()`, `UseExceptionHandler()` and `MapDefaultEndpoints()`.
+
+All projects target `net10.0`. Keep Aspire package versions in line with the AppHost (17.0.2) and `source/aspire.config.json`.
+
+## Current state
+
+As of commit `d0ecb86`, the three APIs are skeletons with only a `/` endpoint and health checks. These points differ from the docs:
+
+- The API projects are named `EShopClaude.Catalog.Api`, `EShopClaude.Basket.Api` and `EShopClaude.Ordering.Api`, not the short names in `PROJECT.md`.
+- Parts of plan steps 1.1 and 1.2 are still open: the Counter page remains, `ServiceDefaults` still retries unsafe HTTP methods (which could create duplicate orders), and the AppHost has no `WithReference`/`WaitFor` wiring.
+
+Update this section as steps are completed.
