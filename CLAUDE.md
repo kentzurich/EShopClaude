@@ -57,9 +57,9 @@ All projects target `net10.0`. Keep Aspire package versions in line with the App
 
 ## Current state
 
-The three APIs are skeletons with only a `/` endpoint and health checks. Plan step 2.1 is done: the AppHost runs `postgres` (with pgAdmin, `catalogdb` and `orderingdb`) and `redis`, and the APIs have the client packages but no code that uses them. Steps 2.2, 3.2 and 3.3 connect each API to its store. These points differ from the docs:
+Plan step 2.1 is done: the AppHost runs `postgres` (with pgAdmin, `catalogdb` and `orderingdb`) and `redis`. Spec catalog-api 01 is done: Catalog.Api connects to `catalogdb` and creates an empty `Products` table at startup, but has no seed data or product endpoints yet. Basket.Api and Ordering.Api are still skeletons with only a `/` endpoint and health checks; they have the client packages but no code that uses them. Spec status is in `_agenticdev/microservices/README.md`. These points differ from the docs:
 
 - The API projects are named `EShopClaude.Catalog.Api`, `EShopClaude.Basket.Api` and `EShopClaude.Ordering.Api`, not the short names in `PROJECT.md`.
-- Parts of plan steps 1.1 and 1.2 are still open: the Counter page remains, `ServiceDefaults` still retries unsafe HTTP methods (which could create duplicate orders), and the AppHost has no `WithReference`/`WaitFor` wiring.
+- Parts of plan steps 1.1 and 1.2 are still open: the Counter page remains, `ServiceDefaults` still retries unsafe HTTP methods (which could create duplicate orders), and the AppHost has no `WithReference`/`WaitFor` wiring between the projects.
 
 Update this section as steps are completed.
