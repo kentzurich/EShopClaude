@@ -11,6 +11,12 @@ EShopClaude is a deliberately minimal e-commerce demo (products → cart → che
 
 When two designs both work, choose the one with less code. Each plan step is one feature branch from `master`, and the solution must build before merging.
 
+## Way of working
+
+The spec-driven delivery rules live in this file:
+
+@_agenticdev/WOW.md
+
 ## Commands
 
 Run from the repository root:
