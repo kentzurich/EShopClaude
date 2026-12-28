@@ -1,6 +1,6 @@
 # catalog-api 03: List products
 
-**Status:** Not started
+**Status:** Done
 
 ## Goal
 
@@ -17,8 +17,8 @@ Let callers get the whole catalog in one call, which the storefront's Products p
 
 ## Scope
 
-- [ ] `GET /products` returns `200` with an array of products, ordered by ID.
-- [ ] Each product has `id`, `name`, `description` and `price`.
+- [x] `GET /products` returns `200` with an array of products, ordered by ID.
+- [x] Each product has `id`, `name`, `description` and `price`.
 
 ## Response
 
@@ -52,11 +52,11 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the SQL in pgAdmin's Query Tool, connected to `catalogdb`.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] `curl.exe -i http://localhost:5471/products` returns `200`, `Content-Type: application/json` and an array of eight products, with IDs 1 to 8 in that order.
-- [ ] Each product in the response has exactly the fields `id`, `name`, `description` and `price`, and prices have two decimals, for example `89.90`.
-- [ ] The names, descriptions and prices match the rows of `SELECT "Id", "Name", "Description", "Price" FROM "Products" ORDER BY "Id";`.
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] `curl.exe -i http://localhost:5471/products` returns `200`, `Content-Type: application/json` and an array of eight products, with IDs 1 to 8 in that order.
+- [x] Each product in the response has exactly the fields `id`, `name`, `description` and `price`, and prices have two decimals, for example `89.90`.
+- [x] The names, descriptions and prices match the rows of `SELECT "Id", "Name", "Description", "Price" FROM "Products" ORDER BY "Id";`.
 
 ## References
 
