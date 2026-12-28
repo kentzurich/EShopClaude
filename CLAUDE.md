@@ -9,7 +9,7 @@ EShopClaude is a deliberately minimal e-commerce demo (products → cart → che
 - `_agenticdev/PROJECT.md` is the source of truth for scope, API contracts and data shapes. Section 9 lists what is left out on purpose; don't add it.
 - `_agenticdev/PLAN.md` sets the build order, with a branch name and verification for each step. It overrides the build order in `PROJECT.md` section 10.
 
-When two designs both work, choose the one with less code. Each plan step is one feature branch from `master`, and the solution must build before merging.
+When two designs both work, choose the one with less code. Each plan step is one feature branch from `main`, and the solution must build before merging.
 
 ## Way of working
 

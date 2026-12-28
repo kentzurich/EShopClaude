@@ -2,7 +2,7 @@
 
 This plan sets the build order. [PROJECT.md](PROJECT.md) remains the source for contracts and scope.
 
-**Every step:** one feature branch from `master`, and `dotnet build source/EShopClaude.sln` passes before merging. Running the app needs Docker.
+**Every step:** one feature branch from `main`, and `dotnet build source/EShopClaude.sln` passes before merging. Running the app needs Docker.
 
 ## 1. Project skeleton
 
