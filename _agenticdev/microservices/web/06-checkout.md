@@ -1,6 +1,6 @@
 # web 06: Checkout
 
-**Status:** Not started
+**Status:** Done (c86e3322194b007052ae199f495d38a24ba3261d)
 
 ## Goal
 
@@ -23,9 +23,9 @@ Let the shopper turn the cart into an order with one button and land on that ord
 
 ## Scope
 
-- [ ] The Basket client can check out and returns the order ID. It sends no request body.
-- [ ] `/cart` has a **Checkout** button, which is hidden when the cart is empty.
-- [ ] The form post checks out for the demo user, then redirects to `/orders/{id}`.
+- [x] The Basket client can check out and returns the order ID. It sends no request body.
+- [x] `/cart` has a **Checkout** button, which is hidden when the cart is empty.
+- [x] The form post checks out for the demo user, then redirects to `/orders/{id}`.
 
 ## Response
 
@@ -85,10 +85,10 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the checks in order, on a fresh `aspire run`.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] `https://localhost:7145/cart` shows "Your cart is empty" and no **Checkout** button.
-- [ ] Add product 1 twice and product 2 once. The commands print no error:
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] `https://localhost:7145/cart` shows "Your cart is empty" and no **Checkout** button.
+- [x] Add product 1 twice and product 2 once. The commands print no error:
 
   ```powershell
   foreach ($productId in 1, 1, 2) {
@@ -96,13 +96,13 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   }
   ```
 
-- [ ] Refreshing `/cart` shows a total of `$219.30` and the **Checkout** button. Leave this page open.
-- [ ] The shopper pays the price at checkout. In pgAdmin's Query Tool, connected to `catalogdb`, run `UPDATE "Products" SET "Price" = 99.90 WHERE "Id" = 1;`. Then press **Checkout** without refreshing. The browser lands on `/orders/{id}`, which shows Mechanical Keyboard at `$99.90` with quantity 2, Wireless Mouse at `$39.50` with quantity 1, and a total of `$239.30`.
-- [ ] Refreshing the order page shows no resubmission warning, and `(Invoke-RestMethod "http://localhost:5473/orders?userId=demo").Count` prints `1`.
-- [ ] `/cart` shows "Your cart is empty" and no **Checkout** button.
-- [ ] On the dashboard's Traces page, in the newest `webfrontend` trace for `POST /cart`, `webfrontend` makes one call, `GET /baskets/demo` to `basket-api`. Blazor records the button's handler as a separate trace: in the newest `Event onsubmit` trace, the only call `webfrontend` makes is one `POST` to `basket-api`, to `/baskets/demo/checkout`. The `POST` to `ordering-api` comes from `basket-api`.
-- [ ] A failed checkout keeps the cart. Add products again with the command above, stop `ordering-api` in the dashboard, open `/cart` and press **Checkout**. The browser shows an error, its developer tools (Network tab) show status `500` for the `POST` to `/cart`, and opening `/cart` again still shows both lines. Start `ordering-api` again: a few seconds after it is healthy, **Checkout** lands on the new order.
-- [ ] An outdated cart page can't create an order. Add products again with the command above, and open `/cart` in two browser tabs. In the first tab, **Checkout** lands on the new order. In the second tab, pressing **Checkout** gives status `400` for the `POST` to `/cart` in the developer tools (Network tab). Opening `/cart` again shows "Your cart is empty", and `(Invoke-RestMethod "http://localhost:5473/orders?userId=demo").Count` prints `3`.
+- [x] Refreshing `/cart` shows a total of `$219.30` and the **Checkout** button. Leave this page open.
+- [x] The shopper pays the price at checkout. In pgAdmin's Query Tool, connected to `catalogdb`, run `UPDATE "Products" SET "Price" = 99.90 WHERE "Id" = 1;`. Then press **Checkout** without refreshing. The browser lands on `/orders/{id}`, which shows Mechanical Keyboard at `$99.90` with quantity 2, Wireless Mouse at `$39.50` with quantity 1, and a total of `$239.30`.
+- [x] Refreshing the order page shows no resubmission warning, and `(Invoke-RestMethod "http://localhost:5473/orders?userId=demo").Count` prints `1`.
+- [x] `/cart` shows "Your cart is empty" and no **Checkout** button.
+- [x] On the dashboard's Traces page, in the newest `webfrontend` trace for `POST /cart`, `webfrontend` makes one call, `GET /baskets/demo` to `basket-api`. Blazor records the button's handler as a separate trace: in the newest `Event onsubmit` trace, the only call `webfrontend` makes is one `POST` to `basket-api`, to `/baskets/demo/checkout`. The `POST` to `ordering-api` comes from `basket-api`.
+- [x] A failed checkout keeps the cart. Add products again with the command above, stop `ordering-api` in the dashboard, open `/cart` and press **Checkout**. The browser shows an error, its developer tools (Network tab) show status `500` for the `POST` to `/cart`, and opening `/cart` again still shows both lines. Start `ordering-api` again: a few seconds after it is healthy, **Checkout** lands on the new order.
+- [x] An outdated cart page can't create an order. Add products again with the command above, and open `/cart` in two browser tabs. In the first tab, **Checkout** lands on the new order. In the second tab, pressing **Checkout** gives status `400` for the `POST` to `/cart` in the developer tools (Network tab). Opening `/cart` again shows "Your cart is empty", and `(Invoke-RestMethod "http://localhost:5473/orders?userId=demo").Count` prints `3`.
 
 ## References
 
