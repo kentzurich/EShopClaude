@@ -11,16 +11,18 @@ var catalogApi = builder.AddDotnetProject("catalog-api", "../EShopClaude.Catalog
     .WaitFor(catalogdb)
     .WithHttpHealthCheck("/health");
 
+var orderingApi = builder.AddDotnetProject("ordering-api", "../EShopClaude.Ordering.Api/EShopClaude.Ordering.Api.csproj")
+    .WithReference(orderingdb)
+    .WaitFor(orderingdb)
+    .WithHttpHealthCheck("/health");
+
 builder.AddDotnetProject("basket-api", "../EShopClaude.Basket.Api/EShopClaude.Basket.Api.csproj")
     .WithReference(redis)
     .WaitFor(redis)
     .WithReference(catalogApi)
     .WaitFor(catalogApi)
-    .WithHttpHealthCheck("/health");
-
-builder.AddDotnetProject("ordering-api", "../EShopClaude.Ordering.Api/EShopClaude.Ordering.Api.csproj")
-    .WithReference(orderingdb)
-    .WaitFor(orderingdb)
+    .WithReference(orderingApi)
+    .WaitFor(orderingApi)
     .WithHttpHealthCheck("/health");
 
 builder.AddDotnetProject("webfrontend", "../EShopClaude.Web/EShopClaude.Web.csproj")

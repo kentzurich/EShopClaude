@@ -11,6 +11,7 @@ builder.AddRedisDistributedCache("redis");
 // Add services to the container.
 builder.Services.AddProblemDetails();
 builder.Services.AddHttpClient<CatalogClient>(client => client.BaseAddress = new("https+http://catalog-api"));
+builder.Services.AddHttpClient<OrderingClient>(client => client.BaseAddress = new("https+http://ordering-api"));
 
 // Return 400 for a bad request in Development too, instead of throwing.
 builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = false);
@@ -25,23 +26,9 @@ app.MapGet("/", () => "Basket API is running.");
 app.MapGet("/baskets/{userId}", async (string userId, IDistributedCache cache, CatalogClient catalog) =>
 {
     var basket = await LoadBasketAsync(cache, userId);
+    var items = await GetPricedItemsAsync(catalog, basket);
 
-    var response = new BasketResponse();
-    foreach (var item in basket.Items)
-    {
-        var product = await catalog.GetProductAsync(item.ProductId);
-        response.Items.Add(new BasketItemResponse
-        {
-            ProductId = item.ProductId,
-            ProductName = product.Name,
-            UnitPrice = product.Price,
-            Quantity = item.Quantity
-        });
-    }
-
-    response.Total = response.Items.Sum(i => i.UnitPrice * i.Quantity);
-
-    return response;
+    return new BasketResponse { Items = items, Total = items.Sum(i => i.UnitPrice * i.Quantity) };
 });
 
 app.MapPost("/baskets/{userId}/items", async (string userId, AddItemRequest request, IDistributedCache cache) =>
@@ -76,6 +63,23 @@ app.MapDelete("/baskets/{userId}/items/{productId:int}", async (string userId, i
     return Results.NoContent();
 });
 
+app.MapPost("/baskets/{userId}/checkout", async (string userId, IDistributedCache cache, CatalogClient catalog, OrderingClient ordering) =>
+{
+    var basket = await LoadBasketAsync(cache, userId);
+    if (basket.Items.Count == 0)
+    {
+        return Results.BadRequest();
+    }
+
+    var lines = await GetPricedItemsAsync(catalog, basket);
+    var orderId = await ordering.CreateOrderAsync(new CreateOrderRequest { UserId = userId, Lines = lines });
+
+    // Delete the basket only after the order has been created.
+    await cache.RemoveAsync($"basket:{userId}");
+
+    return Results.Ok(new { orderId });
+});
+
 app.MapDefaultEndpoints();
 
 app.Run();
@@ -88,3 +92,22 @@ static async Task<Basket> LoadBasketAsync(IDistributedCache cache, string userId
 // No expiry options, so a basket never expires.
 static Task SaveBasketAsync(IDistributedCache cache, string userId, Basket basket) =>
     cache.SetStringAsync($"basket:{userId}", JsonSerializer.Serialize(basket, JsonSerializerOptions.Web));
+
+// Adds the current name and price from Catalog.Api to each line, with one call per line.
+static async Task<List<BasketItemResponse>> GetPricedItemsAsync(CatalogClient catalog, Basket basket)
+{
+    var items = new List<BasketItemResponse>();
+    foreach (var item in basket.Items)
+    {
+        var product = await catalog.GetProductAsync(item.ProductId);
+        items.Add(new BasketItemResponse
+        {
+            ProductId = item.ProductId,
+            ProductName = product.Name,
+            UnitPrice = product.Price,
+            Quantity = item.Quantity
+        });
+    }
+
+    return items;
+}

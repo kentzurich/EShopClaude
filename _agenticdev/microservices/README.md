@@ -17,4 +17,4 @@ These specs replace steps 2.2, 3.1, 3.2, 3.3, 4.1 and 4.2 of [PLAN.md](../PLAN.m
 | basket-api | [01: Add item](basket-api/01-add-item.md) | `feature/basket-api-01-add-item` | Done (18695187954221b0be4a5e6c824e05e0bc7e5080) |
 | basket-api | [02: Remove item](basket-api/02-remove-item.md) | `feature/basket-api-02-remove-item` | Done (85a05ca3e147ce3937251d4b07fa62ae1c904238) |
 | basket-api | [03: View basket](basket-api/03-view-basket.md) | `feature/basket-api-03-view-basket` | Done (655d97b94765dd271167689f977c4e79196f20ab) |
-| basket-api | [04: Checkout](basket-api/04-checkout.md) | `feature/basket-api-04-checkout` | Not started |
+| basket-api | [04: Checkout](basket-api/04-checkout.md) | `feature/basket-api-04-checkout` | Done (3f6da170519f1aec3d787357d1253104ff94cb76) |
