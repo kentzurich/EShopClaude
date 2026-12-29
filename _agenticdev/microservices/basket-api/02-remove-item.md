@@ -1,6 +1,6 @@
 # basket-api 02: Remove item
 
-**Status:** Not started
+**Status:** Done (85a05ca3e147ce3937251d4b07fa62ae1c904238)
 
 ## Goal
 
@@ -19,8 +19,8 @@ Let a shopper take a product out of their basket.
 
 ## Scope
 
-- [ ] `DELETE /baskets/{userId}/items/{productId}` removes the whole line, whatever its quantity, and returns `204`.
-- [ ] Also return `204` if the line or the basket doesn't exist.
+- [x] `DELETE /baskets/{userId}/items/{productId}` removes the whole line, whatever its quantity, and returns `204`.
+- [x] Also return `204` if the line or the basket doesn't exist.
 
 ## Data model
 
@@ -59,10 +59,10 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the checks in order, in the same PowerShell window and on a fresh `aspire run`, so that Redis starts empty.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] `curl.exe -i http://localhost:5472/health` returns `200` and `Healthy`.
-- [ ] Define two helpers. The last two lines print exactly one container name and `PONG`:
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] `curl.exe -i http://localhost:5472/health` returns `200` and `Healthy`.
+- [x] Define two helpers. The last two lines print exactly one container name and `PONG`:
 
   ```powershell
   function Add-TestItem($user, $productId) {
@@ -76,20 +76,20 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   Invoke-Redis PING
   ```
 
-- [ ] Running `Add-TestItem 'cart-a' 1` twice and then `Add-TestItem 'cart-a' 2` once prints `204` each time, and `Invoke-Redis HGET basket:cart-a data` prints:
+- [x] Running `Add-TestItem 'cart-a' 1` twice and then `Add-TestItem 'cart-a' 2` once prints `204` each time, and `Invoke-Redis HGET basket:cart-a data` prints:
 
   ```json
   {"items":[{"productId":1,"quantity":2},{"productId":2,"quantity":1}]}
   ```
 
-- [ ] `curl.exe -i -X DELETE http://localhost:5472/baskets/cart-a/items/1` returns `204`, and `Invoke-Redis HGET basket:cart-a data` prints `{"items":[{"productId":2,"quantity":1}]}`.
-- [ ] Running the same `curl.exe` command again returns `204`, and the `HGET` prints the same line as before.
-- [ ] `curl.exe -i -X DELETE http://localhost:5472/baskets/cart-a/items/abc` returns `404`, and the `HGET` still prints the same line.
-- [ ] `curl.exe -i -X DELETE http://localhost:5472/baskets/cart-a/items/2` removes the last line and returns `204`, and `Invoke-Redis HGET basket:cart-a data` prints `{"items":[]}`.
-- [ ] `Invoke-Redis TTL basket:cart-a` prints `-1` (no expiry).
-- [ ] `Add-TestItem 'cart-a' 3` prints `204`, and `Invoke-Redis HGET basket:cart-a data` prints `{"items":[{"productId":3,"quantity":1}]}`, so an emptied basket can be used again.
-- [ ] `curl.exe -i -X DELETE http://localhost:5472/baskets/cart-b/items/1` returns `204` for a user without a basket, and `Invoke-Redis EXISTS basket:cart-b` prints `0`.
-- [ ] `Select-String -Path source/EShopClaude.Basket.Api/*.cs -Pattern demo` prints nothing.
+- [x] `curl.exe -i -X DELETE http://localhost:5472/baskets/cart-a/items/1` returns `204`, and `Invoke-Redis HGET basket:cart-a data` prints `{"items":[{"productId":2,"quantity":1}]}`.
+- [x] Running the same `curl.exe` command again returns `204`, and the `HGET` prints the same line as before.
+- [x] `curl.exe -i -X DELETE http://localhost:5472/baskets/cart-a/items/abc` returns `404`, and the `HGET` still prints the same line.
+- [x] `curl.exe -i -X DELETE http://localhost:5472/baskets/cart-a/items/2` removes the last line and returns `204`, and `Invoke-Redis HGET basket:cart-a data` prints `{"items":[]}`.
+- [x] `Invoke-Redis TTL basket:cart-a` prints `-1` (no expiry).
+- [x] `Add-TestItem 'cart-a' 3` prints `204`, and `Invoke-Redis HGET basket:cart-a data` prints `{"items":[{"productId":3,"quantity":1}]}`, so an emptied basket can be used again.
+- [x] `curl.exe -i -X DELETE http://localhost:5472/baskets/cart-b/items/1` returns `204` for a user without a basket, and `Invoke-Redis EXISTS basket:cart-b` prints `0`.
+- [x] `Select-String -Path source/EShopClaude.Basket.Api/*.cs -Pattern demo` prints nothing.
 
 ## References
 
