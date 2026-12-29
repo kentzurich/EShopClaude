@@ -10,7 +10,7 @@ These specs replace steps 2.2, 3.1, 3.2, 3.3, 4.1 and 4.2 of [PLAN.md](../PLAN.m
 | catalog-api | [02: Seed products](catalog-api/02-seed-products.md) | `feature/catalog-api-02-seed-products` | Done |
 | catalog-api | [03: List products](catalog-api/03-list-products.md) | `feature/catalog-api-03-list-products` | Done |
 | catalog-api | [04: Get product](catalog-api/04-get-product.md) | `feature/catalog-api-04-get-product` | Done |
-| ordering-api | [01: Order store](ordering-api/01-order-store.md) | `feature/ordering-api-01-order-store` | Not started |
+| ordering-api | [01: Order store](ordering-api/01-order-store.md) | `feature/ordering-api-01-order-store` | Done (0efb4e7b2f4d8edecebdb21e25ac0f8939e723a7) |
 | ordering-api | [02: Create order](ordering-api/02-create-order.md) | `feature/ordering-api-02-create-order` | Not started |
 | ordering-api | [03: Get order](ordering-api/03-get-order.md) | `feature/ordering-api-03-get-order` | Not started |
 | basket-api | [01: Add item](basket-api/01-add-item.md) | `feature/basket-api-01-add-item` | Not started |
