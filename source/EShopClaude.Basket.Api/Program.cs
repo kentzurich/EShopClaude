@@ -10,6 +10,7 @@ builder.AddRedisDistributedCache("redis");
 
 // Add services to the container.
 builder.Services.AddProblemDetails();
+builder.Services.AddHttpClient<CatalogClient>(client => client.BaseAddress = new("https+http://catalog-api"));
 
 // Return 400 for a bad request in Development too, instead of throwing.
 builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = false);
@@ -21,7 +22,29 @@ app.UseExceptionHandler();
 
 app.MapGet("/", () => "Basket API is running.");
 
-app.MapPost("/baskets/{userId}/items", async (string userId, AddItemRequest request, IDistributedCache cache) =>
+app.MapGet("/baskets/{userId}", async (string userId, IDistributedCache cache, CatalogClient catalog) =>
+{
+    var basket = await LoadBasketAsync(cache, userId);
+
+    var response = new BasketResponse();
+    foreach (var item in basket.Items)
+    {
+        var product = await catalog.GetProductAsync(item.ProductId);
+        response.Items.Add(new BasketItemResponse
+        {
+            ProductId = item.ProductId,
+            ProductName = product.Name,
+            UnitPrice = product.Price,
+            Quantity = item.Quantity
+        });
+    }
+
+    response.Total = response.Items.Sum(i => i.UnitPrice * i.Quantity);
+
+    return response;
+});
+
+app.MapPost("/baskets/{userId}/items",async (string userId, AddItemRequest request, IDistributedCache cache) =>
 {
     var basket = await LoadBasketAsync(cache, userId);
 
