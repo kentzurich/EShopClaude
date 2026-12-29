@@ -18,5 +18,3 @@ These specs replace steps 2.2, 3.1, 3.2, 3.3, 4.1 and 4.2 of [PLAN.md](../PLAN.m
 | basket-api | [02: Remove item](basket-api/02-remove-item.md) | `feature/basket-api-02-remove-item` | Done (85a05ca3e147ce3937251d4b07fa62ae1c904238) |
 | basket-api | [03: View basket](basket-api/03-view-basket.md) | `feature/basket-api-03-view-basket` | Done (655d97b94765dd271167689f977c4e79196f20ab) |
 | basket-api | [04: Checkout](basket-api/04-checkout.md) | `feature/basket-api-04-checkout` | Not started |
-
-**Before basket-api 04:** turn off retries for unsafe HTTP methods in `ServiceDefaults` (open from `PLAN.md` step 1.1). It changes a shared project, so it gets its own branch.
