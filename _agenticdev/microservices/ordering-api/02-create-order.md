@@ -1,6 +1,6 @@
 # ordering-api 02: Create order
 
-**Status:** Not started
+**Status:** Done (d3ecbe8d7268481d60b782d16e8da4b77542ffe0)
 
 ## Goal
 
@@ -19,9 +19,9 @@ Save an order with copies of the names and prices it receives, so that later cat
 
 ## Scope
 
-- [ ] `POST /orders` accepts `userId` and `lines` (`productId`, `productName`, `unitPrice`, `quantity`).
-- [ ] The server sets the ID and the UTC date, and calculates the total from the lines.
-- [ ] Return `201` with `{ "id": "..." }` and a `Location` header of `/orders/{id}`.
+- [x] `POST /orders` accepts `userId` and `lines` (`productId`, `productName`, `unitPrice`, `quantity`).
+- [x] The server sets the ID and the UTC date, and calculates the total from the lines.
+- [x] Return `201` with `{ "id": "..." }` and a `Location` header of `/orders/{id}`.
 
 ## Data model
 
@@ -81,9 +81,9 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the SQL in pgAdmin's Query Tool, connected to `orderingdb`. Run the checks in order on a fresh `aspire run`, so that the tables start empty.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] Creating an order with two different lines prints `201`, then `/orders/` followed by a GUID, then `{"id":"..."}` with the same GUID. Product 9999 is not in the catalog, which shows that Ordering.Api doesn't check it:
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] Creating an order with two different lines prints `201`, then `/orders/` followed by a GUID, then `{"id":"..."}` with the same GUID. Product 9999 is not in the catalog, which shows that Ordering.Api doesn't check it:
 
   ```powershell
   $body = '{ "userId": "demo", "lines": [ { "productId": 1, "productName": "Mechanical Keyboard", "unitPrice": 89.90, "quantity": 2 }, { "productId": 9999, "productName": "Not in the catalog", "unitPrice": 24.50, "quantity": 3 } ] }'
@@ -93,7 +93,7 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   $response.Content
   ```
 
-- [ ] There is one order. Its `Id` is the GUID returned above, `created_utc` is the current UTC time, and the other values match the table:
+- [x] There is one order. Its `Id` is the GUID returned above, `created_utc` is the current UTC time, and the other values match the table:
 
   ```sql
   SELECT "Id", "UserId", "CreatedAt" AT TIME ZONE 'UTC' AS created_utc,
@@ -105,7 +105,7 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   |---|---|---|
   | demo | true | 253.30 |
 
-- [ ] The order has exactly the two lines that were sent:
+- [x] The order has exactly the two lines that were sent:
 
   ```sql
   SELECT l."ProductId", l."ProductName", l."UnitPrice", l."Quantity"
@@ -118,7 +118,7 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   | 1 | Mechanical Keyboard | 89.90 | 2 |
   | 9999 | Not in the catalog | 24.50 | 3 |
 
-- [ ] Sending the same request again returns `201` with a different GUID, and `SELECT (SELECT count(*) FROM "Orders") AS orders, (SELECT count(*) FROM "OrderLines") AS lines;` returns `2` and `4`.
+- [x] Sending the same request again returns `201` with a different GUID, and `SELECT (SELECT count(*) FROM "Orders") AS orders, (SELECT count(*) FROM "OrderLines") AS lines;` returns `2` and `4`.
 
 ## References
 
