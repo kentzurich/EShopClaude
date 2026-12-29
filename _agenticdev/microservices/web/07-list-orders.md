@@ -105,7 +105,7 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   }
   ```
 
-- [ ] Refreshing `/orders` shows exactly two orders: Wireless Mouse with `$39.50` first, then Mechanical Keyboard with `$89.90`. The page shows no dates.
+- [x] Refreshing `/orders` shows exactly two orders: Wireless Mouse with `$39.50` first, then Mechanical Keyboard with `$89.90`. The page shows no dates.
 - [x] The link of the first order opens the page of the second printed ID, with Wireless Mouse. The link of the second order opens the page of the first printed ID, with Mechanical Keyboard.
 - [x] On the dashboard's Traces page, in the newest `webfrontend` trace for `GET /orders`, the only call `webfrontend` makes is one `GET` to `ordering-api`.
 - [x] A failed call is not "No orders yet". Stop `ordering-api` in the dashboard. `curl.exe -k -s -o NUL -w "%{http_code}" https://localhost:7145/orders` prints `500` once the retries have run out. Start `ordering-api` again: a few seconds after it is healthy, `/orders` shows the same two orders.
