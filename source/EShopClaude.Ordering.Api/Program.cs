@@ -39,6 +39,9 @@ app.MapPost("/orders", async (CreateOrderRequest request, OrderingDbContext db) 
     return Results.Created($"/orders/{order.Id}", new { id = order.Id });
 });
 
+app.MapGet("/orders/{id:guid}", async (Guid id, OrderingDbContext db) =>
+    await db.Orders.FindAsync(id) is { } order ? Results.Ok(order) : Results.NotFound());
+
 app.MapDefaultEndpoints();
 
 app.Run();
