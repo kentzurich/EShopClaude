@@ -22,6 +22,23 @@ app.UseExceptionHandler();
 
 app.MapGet("/", () => "Ordering API is running.");
 
+app.MapPost("/orders", async (CreateOrderRequest request, OrderingDbContext db) =>
+{
+    var order = new Order
+    {
+        Id = Guid.NewGuid(),
+        UserId = request.UserId,
+        CreatedAt = DateTime.UtcNow,
+        Total = request.Lines.Sum(l => l.UnitPrice * l.Quantity),
+        Lines = request.Lines
+    };
+
+    db.Orders.Add(order);
+    await db.SaveChangesAsync();
+
+    return Results.Created($"/orders/{order.Id}", new { id = order.Id });
+});
+
 app.MapDefaultEndpoints();
 
 app.Run();
