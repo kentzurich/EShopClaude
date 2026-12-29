@@ -49,6 +49,21 @@ http.AddStandardResilienceHandler(options => options.Retry.DisableForUnsafeHttpM
 
 GET calls still retry. This is the only resilience change.
 
+### Failure handling
+
+There are no fallbacks. A failed call becomes the standard `500` error, and nothing is undone.
+
+| Scenario | Expected behaviour | Data afterwards |
+|---|---|---|
+| Catalog down while browsing | the Products page fails with the standard `500` error once the GET retries have run out; no cached or partial list | browsing works again when Catalog is back |
+| Catalog down on add to cart | `204`; adding never calls Catalog.Api | the product is in the cart |
+| Catalog down on viewing the cart | `500` once the GET retries have run out | cart unchanged |
+| Redis down at checkout | `500` | no order; checkout doesn't change the cart |
+| Ordering down at checkout | `500`, without a retry | no order; cart unchanged |
+| Double checkout click | both requests can return `200`, each with its own order ID | there can be two identical orders; the cart is empty |
+
+The double checkout click is a known limit that we accept (see section 9).
+
 ## 3. Catalog.Api
 
 Owns the products. It is read-only and has no stock.
@@ -199,6 +214,7 @@ If any call fails, checkout fails with an error and nothing is undone.
 
 - If creating the order succeeds but its response is lost or deleting the basket fails, the cart stays full. Checking out again creates a second order.
 - Two simultaneous changes to the same basket can overwrite each other.
+- Two simultaneous checkouts of the same basket, such as a double click on **Checkout**, can both succeed and create two orders. Nothing locks the basket between loading and deleting it.
 
 ## 10. Build order
 
