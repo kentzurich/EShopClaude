@@ -1,6 +1,6 @@
 # web 02: View cart
 
-**Status:** Not started
+**Status:** Done (3d0383a48fb2c54203bde846ceb0c53c3ab7ea50)
 
 ## Goal
 
@@ -22,12 +22,12 @@ Show the shopper what is in the cart and what it costs. The page comes before th
 
 ## Scope
 
-- [ ] AppHost: keep `basket-api` in a variable, and make `webfrontend` reference and wait for it. The variable is the only change outside the `webfrontend` registration.
-- [ ] Typed Basket client using service discovery (`https+http://basket-api`), with its own response types.
-- [ ] One constant holds the user ID `"demo"`.
-- [ ] `/cart` shows the name, unit price and quantity of every line, and the total that Basket.Api returns.
-- [ ] An empty cart shows "Your cart is empty".
-- [ ] Add the Cart menu link.
+- [x] AppHost: keep `basket-api` in a variable, and make `webfrontend` reference and wait for it. The variable is the only change outside the `webfrontend` registration.
+- [x] Typed Basket client using service discovery (`https+http://basket-api`), with its own response types.
+- [x] One constant holds the user ID `"demo"`.
+- [x] `/cart` shows the name, unit price and quantity of every line, and the total that Basket.Api returns.
+- [x] An empty cart shows "Your cart is empty".
+- [x] Add the Cart menu link.
 
 ## Response
 
@@ -88,11 +88,11 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the checks in order, on a fresh `aspire run`.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] In the dashboard, the details of `webfrontend` show references to `catalog-api` and `basket-api`, and to no other service.
-- [ ] The Cart menu link opens `https://localhost:7145/cart`, which shows "Your cart is empty".
-- [ ] Add product 1 twice and product 2 once. The commands print no error:
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] In the dashboard, the details of `webfrontend` show references to `catalog-api` and `basket-api`, and to no other service.
+- [x] The Cart menu link opens `https://localhost:7145/cart`, which shows "Your cart is empty".
+- [x] Add product 1 twice and product 2 once. The commands print no error:
 
   ```powershell
   foreach ($productId in 1, 1, 2) {
@@ -100,10 +100,10 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   }
   ```
 
-- [ ] Refreshing `/cart` shows Mechanical Keyboard at `$89.90` with quantity 2, Wireless Mouse at `$39.50` with quantity 1, and a total of `$219.30`.
-- [ ] On the dashboard's Traces page, in the newest `webfrontend` trace for `GET /cart`, `webfrontend` makes one call, to `basket-api`. The calls to `catalog-api` come from `basket-api`.
-- [ ] Stop `catalog-api` in the dashboard. `curl.exe -k -s -o NUL -w "%{http_code}" https://localhost:7145/cart` prints `500` once the retries have run out. Start `catalog-api` again: a few seconds after it is healthy, `/cart` shows the same lines and total.
-- [ ] The user ID is in one place. This command prints exactly one line, from `DemoUser.cs`:
+- [x] Refreshing `/cart` shows Mechanical Keyboard at `$89.90` with quantity 2, Wireless Mouse at `$39.50` with quantity 1, and a total of `$219.30`.
+- [x] On the dashboard's Traces page, in the newest `webfrontend` trace for `GET /cart`, `webfrontend` makes one call, to `basket-api`. The calls to `catalog-api` come from `basket-api`.
+- [x] Stop `catalog-api` in the dashboard. `curl.exe -k -s -o NUL -w "%{http_code}" https://localhost:7145/cart` prints `500` once the retries have run out. Start `catalog-api` again: a few seconds after it is healthy, `/cart` shows the same lines and total.
+- [x] The user ID is in one place. This command prints exactly one line, from `DemoUser.cs`:
 
   ```powershell
   Get-ChildItem source/EShopClaude.Web -Recurse -Include *.cs, *.razor | Select-String -Pattern 'demo' -SimpleMatch -CaseSensitive
