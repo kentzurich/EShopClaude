@@ -1,8 +1,8 @@
 # Microservice specs
 
-The backlog for the three APIs. The rules are in [WOW.md](../WOW.md), and new specs start from the [spec template](../templates/spec-template.md).
+The backlog for the three APIs and the storefront. `web` is the `EShopClaude.Web` project, built like a fourth service. The rules are in [WOW.md](../WOW.md), and new specs start from the [spec template](../templates/spec-template.md).
 
-These specs replace steps 2.2, 3.1, 3.2, 3.3, 4.1 and 4.2 of [PLAN.md](../PLAN.md). Use the branch names below, not the ones in those steps.
+These specs replace steps 2.2, 3.1, 3.2, 3.3, 4.1, 4.2 and 5.1 to 5.4 of [PLAN.md](../PLAN.md). Use the branch names below, not the ones in those steps.
 
 | Service | Spec | Branch | Status |
 |---|---|---|---|
@@ -18,3 +18,10 @@ These specs replace steps 2.2, 3.1, 3.2, 3.3, 4.1 and 4.2 of [PLAN.md](../PLAN.m
 | basket-api | [02: Remove item](basket-api/02-remove-item.md) | `feature/basket-api-02-remove-item` | Done (85a05ca3e147ce3937251d4b07fa62ae1c904238) |
 | basket-api | [03: View basket](basket-api/03-view-basket.md) | `feature/basket-api-03-view-basket` | Done (655d97b94765dd271167689f977c4e79196f20ab) |
 | basket-api | [04: Checkout](basket-api/04-checkout.md) | `feature/basket-api-04-checkout` | Done (3f6da170519f1aec3d787357d1253104ff94cb76) |
+| web | [01: List products](web/01-list-products.md) | `feature/web-01-list-products` | Not started |
+| web | [02: View cart](web/02-view-cart.md) | `feature/web-02-view-cart` | Not started |
+| web | [03: Add to cart](web/03-add-to-cart.md) | `feature/web-03-add-to-cart` | Not started |
+| web | [04: Remove from cart](web/04-remove-from-cart.md) | `feature/web-04-remove-from-cart` | Not started |
+| web | [05: View order](web/05-view-order.md) | `feature/web-05-view-order` | Not started |
+| web | [06: Checkout](web/06-checkout.md) | `feature/web-06-checkout` | Not started |
+| web | [07: List orders](web/07-list-orders.md) | `feature/web-07-list-orders` | Not started |
