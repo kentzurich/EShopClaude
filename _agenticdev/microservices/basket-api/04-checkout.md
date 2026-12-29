@@ -1,6 +1,6 @@
 # basket-api 04: Checkout
 
-**Status:** Not started
+**Status:** Done (3f6da170519f1aec3d787357d1253104ff94cb76)
 
 ## Goal
 
@@ -25,12 +25,12 @@ Turn a basket into an order at current prices, then empty the basket. Creating t
 
 ## Scope
 
-- [ ] AppHost: `basket-api` references and waits for `ordering-api`.
-- [ ] Typed Ordering client using service discovery (`https+http://ordering-api`), with its own request and response types.
-- [ ] `POST /baskets/{userId}/checkout` loads the basket, gets current names and prices from Catalog.Api, creates the order, then deletes the basket.
-- [ ] Return `200` with `{ "orderId": "..." }`.
-- [ ] Return `400` with an empty body if the basket is empty, without calling another service.
-- [ ] If any call to Catalog.Api or Ordering.Api fails, checkout fails with `500` and the basket keeps its items.
+- [x] AppHost: `basket-api` references and waits for `ordering-api`.
+- [x] Typed Ordering client using service discovery (`https+http://ordering-api`), with its own request and response types.
+- [x] `POST /baskets/{userId}/checkout` loads the basket, gets current names and prices from Catalog.Api, creates the order, then deletes the basket.
+- [x] Return `200` with `{ "orderId": "..." }`.
+- [x] Return `400` with an empty body if the basket is empty, without calling another service.
+- [x] If any call to Catalog.Api or Ordering.Api fails, checkout fails with `500` and the basket keeps its items.
 
 ## Response
 
@@ -100,11 +100,11 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the checks in order, in the same PowerShell window and on a fresh `aspire run`, so that Redis and the orders start empty and the catalog has its seeded prices.
 
-- [ ] The retry fix is in place: `Select-String -Path source/EShopClaude.ServiceDefaults/Extensions.cs -Pattern DisableForUnsafeHttpMethods` prints one line.
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] `curl.exe -i http://localhost:5472/health` returns `200` and `Healthy`.
-- [ ] Define two helpers. The last two lines print exactly one container name and `PONG`:
+- [x] The retry fix is in place: `Select-String -Path source/EShopClaude.ServiceDefaults/Extensions.cs -Pattern DisableForUnsafeHttpMethods` prints one line.
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] `curl.exe -i http://localhost:5472/health` returns `200` and `Healthy`.
+- [x] Define two helpers. The last two lines print exactly one container name and `PONG`:
 
   ```powershell
   function Add-TestItem($user, $productId) {
@@ -118,13 +118,13 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   Invoke-Redis PING
   ```
 
-- [ ] Running `Add-TestItem 'cart-a' 1` twice and then `Add-TestItem 'cart-a' 2` once prints `204` each time, and `curl.exe -i http://localhost:5472/baskets/cart-a` still returns `200` and the same response as in basket-api 03:
+- [x] Running `Add-TestItem 'cart-a' 1` twice and then `Add-TestItem 'cart-a' 2` once prints `204` each time, and `curl.exe -i http://localhost:5472/baskets/cart-a` still returns `200` and the same response as in basket-api 03:
 
   ```json
   {"items":[{"productId":1,"productName":"Mechanical Keyboard","unitPrice":89.90,"quantity":2},{"productId":2,"productName":"Wireless Mouse","unitPrice":39.50,"quantity":1}],"total":219.30}
   ```
 
-- [ ] Checkout uses current prices. In pgAdmin's Query Tool, connected to `catalogdb`, run `UPDATE "Products" SET "Price" = 99.90 WHERE "Id" = 1;`. Then check out and read the order from Ordering.Api:
+- [x] Checkout uses current prices. In pgAdmin's Query Tool, connected to `catalogdb`, run `UPDATE "Products" SET "Price" = 99.90 WHERE "Id" = 1;`. Then check out and read the order from Ordering.Api:
 
   ```powershell
   $checkout = Invoke-WebRequest -UseBasicParsing -Method Post -Uri http://localhost:5472/baskets/cart-a/checkout
@@ -141,14 +141,14 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   | 1 | Mechanical Keyboard | 99.90 | 2 |
   | 2 | Wireless Mouse | 39.50 | 1 |
 
-- [ ] The basket is gone: `Invoke-Redis EXISTS basket:cart-a` prints `0`, and `curl.exe http://localhost:5472/baskets/cart-a` returns `{"items":[],"total":0}`.
-- [ ] On the dashboard's Traces page, the trace for that `POST /baskets/{userId}/checkout` spans `basket-api`, `catalog-api` and `ordering-api`. It contains exactly two calls to `catalog-api` (`/products/1` and `/products/2`), followed by exactly one `POST` to `ordering-api`.
-- [ ] Checking out the same basket again, now empty, returns `400` with `Content-Length: 0`: `curl.exe -i -X POST http://localhost:5472/baskets/cart-a/checkout`. The newest checkout trace has no call to `catalog-api` or `ordering-api`.
-- [ ] A basket whose last line was removed also counts as empty. `Add-TestItem 'cart-b' 1` prints `204`, `curl.exe -i -X DELETE http://localhost:5472/baskets/cart-b/items/1` returns `204`, `curl.exe -i -X POST http://localhost:5472/baskets/cart-b/checkout` returns `400`, and `curl.exe http://localhost:5473/orders?userId=cart-b` returns `[]`.
-- [ ] A product that Catalog.Api doesn't know stops the checkout. `Add-TestItem 'cart-c' 9999` prints `204`, and `curl.exe -i -X POST http://localhost:5472/baskets/cart-c/checkout` returns `500` and `Content-Type: application/problem+json`. `Invoke-Redis HGET basket:cart-c data` still prints `{"items":[{"productId":9999,"quantity":1}]}`, and `curl.exe http://localhost:5473/orders?userId=cart-c` returns `[]`.
-- [ ] A failed order keeps the basket. `Add-TestItem 'cart-d' 2` prints `204`. Stop `ordering-api` in the dashboard. `curl.exe -i -X POST http://localhost:5472/baskets/cart-d/checkout` returns `500` and `Content-Type: application/problem+json`, possibly after several seconds. `Invoke-Redis HGET basket:cart-d data` still prints `{"items":[{"productId":2,"quantity":1}]}`, and the trace shows only one `POST` attempt to `ordering-api`.
-- [ ] Start `ordering-api` again in the dashboard. Once it is healthy, the same checkout of `cart-d` returns `200` and an order ID, `curl.exe http://localhost:5473/orders?userId=cart-d` returns exactly one order with `total` `39.50`, and `Invoke-Redis EXISTS basket:cart-d` prints `0`.
-- [ ] `Select-String -Path source/EShopClaude.Basket.Api/*.cs -Pattern demo` prints nothing.
+- [x] The basket is gone: `Invoke-Redis EXISTS basket:cart-a` prints `0`, and `curl.exe http://localhost:5472/baskets/cart-a` returns `{"items":[],"total":0}`.
+- [x] On the dashboard's Traces page, the trace for that `POST /baskets/{userId}/checkout` spans `basket-api`, `catalog-api` and `ordering-api`. It contains exactly two calls to `catalog-api` (`/products/1` and `/products/2`), followed by exactly one `POST` to `ordering-api`.
+- [x] Checking out the same basket again, now empty, returns `400` with `Content-Length: 0`: `curl.exe -i -X POST http://localhost:5472/baskets/cart-a/checkout`. The newest checkout trace has no call to `catalog-api` or `ordering-api`.
+- [x] A basket whose last line was removed also counts as empty. `Add-TestItem 'cart-b' 1` prints `204`, `curl.exe -i -X DELETE http://localhost:5472/baskets/cart-b/items/1` returns `204`, `curl.exe -i -X POST http://localhost:5472/baskets/cart-b/checkout` returns `400`, and `curl.exe http://localhost:5473/orders?userId=cart-b` returns `[]`.
+- [x] A product that Catalog.Api doesn't know stops the checkout. `Add-TestItem 'cart-c' 9999` prints `204`, and `curl.exe -i -X POST http://localhost:5472/baskets/cart-c/checkout` returns `500` and `Content-Type: application/problem+json`. `Invoke-Redis HGET basket:cart-c data` still prints `{"items":[{"productId":9999,"quantity":1}]}`, and `curl.exe http://localhost:5473/orders?userId=cart-c` returns `[]`.
+- [x] A failed order keeps the basket. `Add-TestItem 'cart-d' 2` prints `204`. Stop `ordering-api` in the dashboard. `curl.exe -i -X POST http://localhost:5472/baskets/cart-d/checkout` returns `500` and `Content-Type: application/problem+json`, possibly after several seconds. `Invoke-Redis HGET basket:cart-d data` still prints `{"items":[{"productId":2,"quantity":1}]}`, and the trace shows only one `POST` attempt to `ordering-api`.
+- [x] Start `ordering-api` again in the dashboard. Once it is healthy, the same checkout of `cart-d` returns `200` and an order ID, `curl.exe http://localhost:5473/orders?userId=cart-d` returns exactly one order with `total` `39.50`, and `Invoke-Redis EXISTS basket:cart-d` prints `0`.
+- [x] `Select-String -Path source/EShopClaude.Basket.Api/*.cs -Pattern demo` prints nothing.
 
 ## References
 
