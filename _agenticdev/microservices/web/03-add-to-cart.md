@@ -1,6 +1,6 @@
 # web 03: Add to cart
 
-**Status:** Not started
+**Status:** Done (ea280b93eb4c7984197dea5a35499f34884b6cf2)
 
 ## Goal
 
@@ -23,9 +23,9 @@ Let the shopper put a product in the cart from the Products page. The form post 
 
 ## Scope
 
-- [ ] The Basket client can add a product. It sends only the product ID.
-- [ ] Every product on `/` has an **Add to cart** button, in a form with a unique name (`add-{productId}`).
-- [ ] The form post adds the product for the demo user, then redirects to `/cart`.
+- [x] The Basket client can add a product. It sends only the product ID.
+- [x] Every product on `/` has an **Add to cart** button, in a form with a unique name (`add-{productId}`).
+- [x] The form post adds the product for the demo user, then redirects to `/cart`.
 
 ## Response
 
@@ -76,14 +76,14 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the checks in order, on a fresh `aspire run`.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] On `https://localhost:7145/`, each of the eight products has an **Add to cart** button.
-- [ ] Pressing it for Wireless Mouse opens `/cart`, which shows one line: Wireless Mouse at `$39.50`, quantity 1, total `$39.50`. This proves that each button adds its own product.
-- [ ] Going back to `/` and pressing it for Wireless Mouse again shows quantity 2 and a total of `$79.00`, still on one line.
-- [ ] Refreshing `/cart` twice shows no resubmission warning, and the quantity stays 2.
-- [ ] On the dashboard's Traces page, the newest `webfrontend` trace for `POST /` contains one call, `GET /products` to `catalog-api`. Blazor records the button's handler as a separate trace: the newest `Event onsubmit` trace contains exactly one `POST` to `basket-api`, to `/baskets/demo/items`.
-- [ ] A failed press adds nothing. Open `/`, stop `catalog-api` in the dashboard, then press **Add to cart** for Wireless Mouse. Once the retries have run out, the browser shows an error, and its developer tools (Network tab) show status `500` for the `POST` to `/`. Start `catalog-api` again: a few seconds after it is healthy, `/cart` still shows Wireless Mouse with quantity 2.
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] On `https://localhost:7145/`, each of the eight products has an **Add to cart** button.
+- [x] Pressing it for Wireless Mouse opens `/cart`, which shows one line: Wireless Mouse at `$39.50`, quantity 1, total `$39.50`. This proves that each button adds its own product.
+- [x] Going back to `/` and pressing it for Wireless Mouse again shows quantity 2 and a total of `$79.00`, still on one line.
+- [x] Refreshing `/cart` twice shows no resubmission warning, and the quantity stays 2.
+- [x] On the dashboard's Traces page, the newest `webfrontend` trace for `POST /` contains one call, `GET /products` to `catalog-api`. Blazor records the button's handler as a separate trace: the newest `Event onsubmit` trace contains exactly one `POST` to `basket-api`, to `/baskets/demo/items`.
+- [x] A failed press adds nothing. Open `/`, stop `catalog-api` in the dashboard, then press **Add to cart** for Wireless Mouse. Once the retries have run out, the browser shows an error, and its developer tools (Network tab) show status `500` for the `POST` to `/`. Start `catalog-api` again: a few seconds after it is healthy, `/cart` still shows Wireless Mouse with quantity 2.
 
 ## References
 
