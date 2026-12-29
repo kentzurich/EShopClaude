@@ -1,6 +1,6 @@
 # web 01: List products
 
-**Status:** Not started
+**Status:** Done (1763673cdf176e9fbbd9e3d35656afaae943c70c)
 
 ## Goal
 
@@ -20,10 +20,10 @@ Show the shopper every product with its description and price on the home page. 
 
 ## Scope
 
-- [ ] AppHost: `webfrontend` references and waits for `catalog-api`.
-- [ ] Typed Catalog client using service discovery (`https+http://catalog-api`), with its own response type.
-- [ ] `/` becomes the Products page and shows the name, description and US dollar price of every product.
-- [ ] The Home menu link becomes Products.
+- [x] AppHost: `webfrontend` references and waits for `catalog-api`.
+- [x] Typed Catalog client using service discovery (`https+http://catalog-api`), with its own response type.
+- [x] `/` becomes the Products page and shows the name, description and US dollar price of every product.
+- [x] The Home menu link becomes Products.
 
 ## Response
 
@@ -77,13 +77,13 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the checks in order, on a fresh `aspire run`.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] In the dashboard, the details of `webfrontend` show a reference to `catalog-api` and to no other service.
-- [ ] `https://localhost:7145/` shows eight products in the same order as `curl.exe http://localhost:5471/products`, with the same names, descriptions and prices. The first is Mechanical Keyboard, "Compact, 75% layout", `$89.90`.
-- [ ] The menu shows Products instead of Home, and the link opens `/`.
-- [ ] On the dashboard's Traces page, the newest `webfrontend` trace for `GET /` contains one call to `catalog-api`, to `/products`.
-- [ ] Stop `catalog-api` in the dashboard. `curl.exe -k -s -o NUL -w "%{http_code}" https://localhost:7145/` prints `500` once the retries have run out, and the browser shows an error on `/`, not an empty or partial list. Start `catalog-api` again: a few seconds after it is healthy, `/` shows the eight products.
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] In the dashboard, the details of `webfrontend` show a reference to `catalog-api` and to no other service.
+- [x] `https://localhost:7145/` shows eight products in the same order as `curl.exe http://localhost:5471/products`, with the same names, descriptions and prices. The first is Mechanical Keyboard, "Compact, 75% layout", `$89.90`.
+- [x] The menu shows Products instead of Home, and the link opens `/`.
+- [x] On the dashboard's Traces page, the newest `webfrontend` trace for `GET /` contains one call to `catalog-api`, to `/products`.
+- [x] Stop `catalog-api` in the dashboard. `curl.exe -k -s -o NUL -w "%{http_code}" https://localhost:7145/` prints `500` once the retries have run out, and the browser shows an error on `/`, not an empty or partial list. Start `catalog-api` again: a few seconds after it is healthy, `/` shows the eight products.
 
 ## References
 
