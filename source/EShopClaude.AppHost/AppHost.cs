@@ -4,7 +4,7 @@ var postgres = builder.AddPostgres("postgres").WithPgAdmin();
 var catalogdb = postgres.AddDatabase("catalogdb");
 var orderingdb = postgres.AddDatabase("orderingdb");
 
-builder.AddRedis("redis");
+var redis = builder.AddRedis("redis");
 
 builder.AddDotnetProject("catalog-api", "../EShopClaude.Catalog.Api/EShopClaude.Catalog.Api.csproj")
     .WithReference(catalogdb)
@@ -12,6 +12,8 @@ builder.AddDotnetProject("catalog-api", "../EShopClaude.Catalog.Api/EShopClaude.
     .WithHttpHealthCheck("/health");
 
 builder.AddDotnetProject("basket-api", "../EShopClaude.Basket.Api/EShopClaude.Basket.Api.csproj")
+    .WithReference(redis)
+    .WaitFor(redis)
     .WithHttpHealthCheck("/health");
 
 builder.AddDotnetProject("ordering-api", "../EShopClaude.Ordering.Api/EShopClaude.Ordering.Api.csproj")
