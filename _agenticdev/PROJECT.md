@@ -178,7 +178,7 @@ If any call fails, checkout fails with an error and nothing is undone.
 | Products (home) | `/` | name, description and price of every product | **Add to cart** → goes to `/cart` |
 | Cart | `/cart` | lines, quantities and total, or "Your cart is empty" | **Remove** → stays on `/cart`; **Checkout** → goes to `/orders/{id}` |
 | Order | `/orders/{id}` | order ID, date, lines and total, or "Order not found" | link back to the products |
-| Orders | `/orders` | date and total of each order, newest first, or "No orders yet" | link from each order to `/orders/{id}` |
+| Orders | `/orders` | product names and total of each order, newest first, or "No orders yet" | link from each order to `/orders/{id}` |
 
 - The menu has three links: Products, Cart and Orders.
 - Pages use static server rendering. Every action is a form post followed by a redirect, so refreshing a page never repeats the action.
