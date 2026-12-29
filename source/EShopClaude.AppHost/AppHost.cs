@@ -27,6 +27,8 @@ builder.AddDotnetProject("basket-api", "../EShopClaude.Basket.Api/EShopClaude.Ba
 
 builder.AddDotnetProject("webfrontend", "../EShopClaude.Web/EShopClaude.Web.csproj")
     .WithExternalHttpEndpoints()
+    .WithReference(catalogApi)
+    .WaitFor(catalogApi)
     .WithHttpHealthCheck("/health");
 
 builder.Build().Run();
