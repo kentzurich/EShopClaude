@@ -40,6 +40,19 @@ app.MapPost("/baskets/{userId}/items", async (string userId, AddItemRequest requ
     return Results.NoContent();
 });
 
+app.MapDelete("/baskets/{userId}/items/{productId:int}", async (string userId, int productId, IDistributedCache cache) =>
+{
+    var basket = await LoadBasketAsync(cache, userId);
+
+    // Write only if a line was removed, so an unknown user doesn't get an empty entry.
+    if (basket.Items.RemoveAll(i => i.ProductId == productId) > 0)
+    {
+        await SaveBasketAsync(cache, userId, basket);
+    }
+
+    return Results.NoContent();
+});
+
 app.MapDefaultEndpoints();
 
 app.Run();
