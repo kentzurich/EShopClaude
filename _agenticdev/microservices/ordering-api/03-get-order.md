@@ -1,6 +1,6 @@
 # ordering-api 03: Get order
 
-**Status:** Not started
+**Status:** Done (077c29a355b96633a34b7c04e10a3edf62002bc2)
 
 ## Goal
 
@@ -20,8 +20,8 @@ Let callers read an order back by its ID, which the storefront's order page need
 
 ## Scope
 
-- [ ] `GET /orders/{id}` returns `200` with `id`, `userId`, `createdAt`, `total` and `lines`.
-- [ ] An unknown ID returns `404`.
+- [x] `GET /orders/{id}` returns `200` with `id`, `userId`, `createdAt`, `total` and `lines`.
+- [x] An unknown ID returns `404`.
 
 ## Response
 
@@ -74,9 +74,9 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the checks in order, in the same PowerShell window, because later checks use `$first`.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] Create an order with two lines, then read it back through its `Location` link:
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] Create an order with two lines, then read it back through its `Location` link:
 
   ```powershell
   $body = '{ "userId": "demo", "lines": [ { "productId": 1, "productName": "Mechanical Keyboard", "unitPrice": 89.90, "quantity": 2 }, { "productId": 9999, "productName": "Not in the catalog", "unitPrice": 24.50, "quantity": 3 } ] }'
@@ -97,7 +97,7 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   | 1 | Mechanical Keyboard | 89.90 | 2 |
   | 9999 | Not in the catalog | 24.50 | 3 |
 
-- [ ] A second order doesn't mix with the first. The first `curl.exe` returns `total` `10.00` and only the `Second order` line; the second returns the first order, unchanged:
+- [x] A second order doesn't mix with the first. The first `curl.exe` returns `total` `10.00` and only the `Second order` line; the second returns the first order, unchanged:
 
   ```powershell
   $body = '{ "userId": "demo", "lines": [ { "productId": 2, "productName": "Second order", "unitPrice": 10.00, "quantity": 1 } ] }'
@@ -106,8 +106,8 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   curl.exe "http://localhost:5473$($first.Headers.Location)"
   ```
 
-- [ ] `curl.exe -i http://localhost:5473/orders/00000000-0000-0000-0000-000000000000` returns `404`.
-- [ ] `curl.exe -i http://localhost:5473/orders/abc` returns `404`.
+- [x] `curl.exe -i http://localhost:5473/orders/00000000-0000-0000-0000-000000000000` returns `404`.
+- [x] `curl.exe -i http://localhost:5473/orders/abc` returns `404`.
 
 ## References
 
