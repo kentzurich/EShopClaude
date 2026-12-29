@@ -1,4 +1,5 @@
 using EShopClaude.Ordering.Api;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +9,9 @@ builder.AddNpgsqlDbContext<OrderingDbContext>("orderingdb");
 
 // Add services to the container.
 builder.Services.AddProblemDetails();
+
+// Return 400 for a bad request in Development too, instead of throwing.
+builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = false);
 
 var app = builder.Build();
 
@@ -38,6 +42,9 @@ app.MapPost("/orders", async (CreateOrderRequest request, OrderingDbContext db) 
 
     return Results.Created($"/orders/{order.Id}", new { id = order.Id });
 });
+
+app.MapGet("/orders", (string userId, OrderingDbContext db) =>
+    db.Orders.Where(o => o.UserId == userId).OrderByDescending(o => o.CreatedAt).ToListAsync());
 
 app.MapGet("/orders/{id:guid}", async (Guid id, OrderingDbContext db) =>
     await db.Orders.FindAsync(id) is { } order ? Results.Ok(order) : Results.NotFound());
