@@ -16,7 +16,7 @@ var orderingApi = builder.AddDotnetProject("ordering-api", "../EShopClaude.Order
     .WaitFor(orderingdb)
     .WithHttpHealthCheck("/health");
 
-builder.AddDotnetProject("basket-api", "../EShopClaude.Basket.Api/EShopClaude.Basket.Api.csproj")
+var basketApi = builder.AddDotnetProject("basket-api", "../EShopClaude.Basket.Api/EShopClaude.Basket.Api.csproj")
     .WithReference(redis)
     .WaitFor(redis)
     .WithReference(catalogApi)
@@ -29,6 +29,8 @@ builder.AddDotnetProject("webfrontend", "../EShopClaude.Web/EShopClaude.Web.cspr
     .WithExternalHttpEndpoints()
     .WithReference(catalogApi)
     .WaitFor(catalogApi)
+    .WithReference(basketApi)
+    .WaitFor(basketApi)
     .WithHttpHealthCheck("/health");
 
 builder.Build().Run();

@@ -19,7 +19,7 @@ These specs replace steps 2.2, 3.1, 3.2, 3.3, 4.1, 4.2 and 5.1 to 5.4 of [PLAN.m
 | basket-api | [03: View basket](basket-api/03-view-basket.md) | `feature/basket-api-03-view-basket` | Done (655d97b94765dd271167689f977c4e79196f20ab) |
 | basket-api | [04: Checkout](basket-api/04-checkout.md) | `feature/basket-api-04-checkout` | Done (3f6da170519f1aec3d787357d1253104ff94cb76) |
 | web | [01: List products](web/01-list-products.md) | `feature/web-01-list-products` | Done (1763673cdf176e9fbbd9e3d35656afaae943c70c) |
-| web | [02: View cart](web/02-view-cart.md) | `feature/web-02-view-cart` | Not started |
+| web | [02: View cart](web/02-view-cart.md) | `feature/web-02-view-cart` | Done (3d0383a48fb2c54203bde846ceb0c53c3ab7ea50) |
 | web | [03: Add to cart](web/03-add-to-cart.md) | `feature/web-03-add-to-cart` | Not started |
 | web | [04: Remove from cart](web/04-remove-from-cart.md) | `feature/web-04-remove-from-cart` | Not started |
 | web | [05: View order](web/05-view-order.md) | `feature/web-05-view-order` | Not started |
