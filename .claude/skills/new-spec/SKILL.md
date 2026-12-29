@@ -1,11 +1,9 @@
 ---
 name: new-spec
-description: Create a feature spec, or fill the gaps in an existing one, so it is ready to build from. Writes Markdown under _agenticdev only.
+description: Create a feature spec, or fill the gaps in an existing one, so it is ready to build from. Writes Markdown under _agenticdev only. Use only when the user types /new-spec or /auto-spec calls it, never on your own judgment.
 argument-hint: '<service> <NN> [slug] ["title"]'
 arguments: [service, nn, slug, title]
-disable-model-invocation: true
 allowed-tools: Read, Write, Edit, Glob
-disallowed-tools: Bash, PowerShell
 ---
 
 # Prepare one spec
@@ -15,7 +13,7 @@ Service: `$service`. Number: `$nn`. Slug: `$slug`. Title: `$title`. (Blank means
 ## Rules
 
 - Change only the spec file and `_agenticdev/microservices/README.md`. You may read code under `source/`, but never change it.
-- Never create a branch or commit.
+- Never create a branch or commit. Never use Bash or PowerShell in this skill.
 - Status stays `Not started`, and every checkbox stays unticked.
 - Never invent a design decision. Take it from the documents, or ask.
 
