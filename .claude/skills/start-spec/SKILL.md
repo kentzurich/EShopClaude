@@ -1,9 +1,8 @@
 ---
 name: start-spec
-description: Start work on one finished spec. Creates its feature branch, commits the spec on it, and plans the implementation for approval.
+description: Start work on one finished spec. Creates its feature branch, commits the spec on it, and plans the implementation for approval. Use only when the user types /start-spec or /auto-spec calls it, never on your own judgment.
 argument-hint: '<service> <NN>'
 arguments: [service, nn]
-disable-model-invocation: true
 allowed-tools: Read, Glob, Bash(git status *), Bash(git branch *), Bash(git checkout *), Bash(git add *), Bash(git commit *)
 ---
 
