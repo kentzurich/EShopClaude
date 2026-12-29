@@ -1,6 +1,6 @@
 # web 04: Remove from cart
 
-**Status:** Not started
+**Status:** Done (474f9247b98e627fb63c94682eed9c5bb3643f69)
 
 ## Goal
 
@@ -22,9 +22,9 @@ Let the shopper take a product out of the cart. The form post and its redirect a
 
 ## Scope
 
-- [ ] The Basket client can remove a product's whole line.
-- [ ] Every line on `/cart` has a **Remove** button, in a form with a unique name (`remove-{productId}`).
-- [ ] The form post removes the line for the demo user, then redirects to `/cart`.
+- [x] The Basket client can remove a product's whole line.
+- [x] Every line on `/cart` has a **Remove** button, in a form with a unique name (`remove-{productId}`).
+- [x] The form post removes the line for the demo user, then redirects to `/cart`.
 
 ## Response
 
@@ -79,9 +79,9 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the checks in order, on a fresh `aspire run`.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] Add product 1 twice and product 2 once. The commands print no error:
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] Add product 1 twice and product 2 once. The commands print no error:
 
   ```powershell
   foreach ($productId in 1, 1, 2) {
@@ -89,13 +89,13 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   }
   ```
 
-- [ ] `https://localhost:7145/cart` shows both lines, each with a **Remove** button, and a total of `$219.30`.
-- [ ] A failed press removes nothing. With `/cart` open, stop `catalog-api` in the dashboard, then press **Remove** for Mechanical Keyboard. Once the retries have run out, the browser shows an error, and its developer tools (Network tab) show status `500` for the `POST` to `/cart`. Start `catalog-api` again: a few seconds after it is healthy, `/cart` still shows both lines and a total of `$219.30`.
-- [ ] Pressing **Remove** for Mechanical Keyboard stays on `/cart`, which shows only Wireless Mouse with quantity 1 and a total of `$39.50`.
-- [ ] Refreshing `/cart` shows no resubmission warning, and the cart is unchanged.
-- [ ] On the dashboard's Traces page, in the newest `webfrontend` trace for `POST /cart`, `webfrontend` makes one call, `GET /baskets/demo` to `basket-api`. Blazor records the button's handler as a separate trace: the newest `Event onsubmit` trace contains exactly one `DELETE` to `basket-api`, to `/baskets/demo/items/1`.
-- [ ] Open `/cart` in a second browser tab, and leave it open. In the first tab, pressing **Remove** for Wireless Mouse shows "Your cart is empty".
-- [ ] In the second tab, which still shows Wireless Mouse, pressing **Remove** gives status `400` for the `POST` to `/cart` in the developer tools (Network tab). Opening `/cart` again shows "Your cart is empty".
+- [x] `https://localhost:7145/cart` shows both lines, each with a **Remove** button, and a total of `$219.30`.
+- [x] A failed press removes nothing. With `/cart` open, stop `catalog-api` in the dashboard, then press **Remove** for Mechanical Keyboard. Once the retries have run out, the browser shows an error, and its developer tools (Network tab) show status `500` for the `POST` to `/cart`. Start `catalog-api` again: a few seconds after it is healthy, `/cart` still shows both lines and a total of `$219.30`.
+- [x] Pressing **Remove** for Mechanical Keyboard stays on `/cart`, which shows only Wireless Mouse with quantity 1 and a total of `$39.50`.
+- [x] Refreshing `/cart` shows no resubmission warning, and the cart is unchanged.
+- [x] On the dashboard's Traces page, in the newest `webfrontend` trace for `POST /cart`, `webfrontend` makes one call, `GET /baskets/demo` to `basket-api`. Blazor records the button's handler as a separate trace: the newest `Event onsubmit` trace contains exactly one `DELETE` to `basket-api`, to `/baskets/demo/items/1`.
+- [x] Open `/cart` in a second browser tab, and leave it open. In the first tab, pressing **Remove** for Wireless Mouse shows "Your cart is empty".
+- [x] In the second tab, which still shows Wireless Mouse, pressing **Remove** gives status `400` for the `POST` to `/cart` in the developer tools (Network tab). Opening `/cart` again shows "Your cart is empty".
 
 ## References
 
