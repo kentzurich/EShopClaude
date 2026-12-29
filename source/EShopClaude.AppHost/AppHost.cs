@@ -31,6 +31,8 @@ builder.AddDotnetProject("webfrontend", "../EShopClaude.Web/EShopClaude.Web.cspr
     .WaitFor(catalogApi)
     .WithReference(basketApi)
     .WaitFor(basketApi)
+    .WithReference(orderingApi)
+    .WaitFor(orderingApi)
     .WithHttpHealthCheck("/health");
 
 builder.Build().Run();

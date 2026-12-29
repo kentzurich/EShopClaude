@@ -1,0 +1,70 @@
+@page "/orders/{id:guid}"
+@inject OrderingClient Orders
+
+<PageTitle>Order</PageTitle>
+
+<h1>Order</h1>
+
+@if (order is null)
+{
+    <p>Order not found</p>
+}
+else
+{
+    <p>Order ID: @order.Id</p>
+    <p>Date: @order.CreatedAt.ToString("g") UTC</p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Unit price</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var line in order.Lines)
+            {
+                <tr>
+                    <td>@line.ProductName</td>
+                    <td>@line.UnitPrice.ToString("C")</td>
+                    <td>@line.Quantity</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="2">Total</th>
+                <th>@order.Total.ToString("C")</th>
+            </tr>
+        </tfoot>
+    </table>
+}
+
+<a href="/">Continue shopping</a>
+
+@code {
+    private Order? order;
+
+    [Parameter]
+    public Guid Id { get; set; }
+
+    [CascadingParameter]
+    public HttpContext HttpContext { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        order = await Orders.GetOrderAsync(Id);
+
+        if (order is null)
+        {
+            // Set the status just before the headers are sent. If it is already 404 when rendering ends,
+            // Blazor clears the Content-Type, to leave the response to the status code pages middleware.
+            HttpContext.Response.OnStarting(() =>
+            {
+                HttpContext.Response.StatusCode = StatusCodes.Status404NotFound;
+                return Task.CompletedTask;
+            });
+        }
+    }
+}
