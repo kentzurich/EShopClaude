@@ -1,5 +1,6 @@
 @page "/cart"
 @inject BasketClient Baskets
+@inject NavigationManager Navigation
 
 <PageTitle>Cart</PageTitle>
 
@@ -17,6 +18,7 @@ else
                 <th>Name</th>
                 <th>Unit price</th>
                 <th>Quantity</th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
@@ -26,6 +28,12 @@ else
                     <td>@item.ProductName</td>
                     <td>@item.UnitPrice.ToString("C")</td>
                     <td>@item.Quantity</td>
+                    <td>
+                        <form method="post" @formname="@($"remove-{item.ProductId}")" @onsubmit="() => RemoveAsync(item.ProductId)">
+                            <AntiforgeryToken />
+                            <button type="submit" class="btn btn-outline-danger">Remove</button>
+                        </form>
+                    </td>
                 </tr>
             }
         </tbody>
@@ -33,6 +41,7 @@ else
             <tr>
                 <th colspan="2">Total</th>
                 <th>@basket.Total.ToString("C")</th>
+                <th></th>
             </tr>
         </tfoot>
     </table>
@@ -43,4 +52,10 @@ else
 
     protected override async Task OnInitializedAsync() =>
         basket = await Baskets.GetBasketAsync();
+
+    private async Task RemoveAsync(int productId)
+    {
+        await Baskets.RemoveItemAsync(productId);
+        Navigation.NavigateTo("/cart");
+    }
 }

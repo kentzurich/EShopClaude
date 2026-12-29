@@ -12,4 +12,11 @@ public class BasketClient(HttpClient http)
         var response = await http.PostAsJsonAsync($"/baskets/{DemoUser.Id}/items", new { productId });
         response.EnsureSuccessStatusCode();
     }
+
+    // Throws on any unsuccessful response, so a failed remove never redirects to the cart.
+    public async Task RemoveItemAsync(int productId)
+    {
+        var response = await http.DeleteAsync($"/baskets/{DemoUser.Id}/items/{productId}");
+        response.EnsureSuccessStatusCode();
+    }
 }
