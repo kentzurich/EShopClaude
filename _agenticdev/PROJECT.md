@@ -10,6 +10,7 @@ A shopper can:
 2. Add a product to the cart
 3. Check out
 4. See the order
+5. List past orders
 
 When two designs both work, choose the one with less code. Add nothing that this document doesn't ask for.
 
@@ -112,6 +113,7 @@ Names and prices are **copies made at checkout**, so later catalog changes don't
 |---|---|---|---|
 | `POST /orders` | `basket-api` only | `201`, `{ "id": "..." }` | none |
 | `GET /orders/{id}` | `webfrontend` | `200`, the order | `404` if the ID is unknown |
+| `GET /orders?userId={userId}` | `webfrontend` | `200`, array of the user's orders, newest first | `400` if `userId` is missing |
 
 `POST /orders` receives:
 
@@ -138,6 +140,8 @@ Ordering.Api sets the ID and date and calculates the total. `GET /orders/{id}` r
 }
 ```
 
+`GET /orders?userId={userId}` returns an array of orders in that same shape, including their lines. A user with no orders gets an empty array.
+
 ## 6. Checkout flow
 
 1. The shopper presses **Checkout** on the cart page.
@@ -159,13 +163,13 @@ If any call fails, checkout fails with an error and nothing is undone.
 | Products (home) | `/` | name, description and price of every product | **Add to cart** → goes to `/cart` |
 | Cart | `/cart` | lines, quantities and total, or "Your cart is empty" | **Remove** → stays on `/cart`; **Checkout** → goes to `/orders/{id}` |
 | Order | `/orders/{id}` | order ID, date, lines and total, or "Order not found" | link back to the products |
+| Orders | `/orders` | date and total of each order, newest first, or "No orders yet" | link from each order to `/orders/{id}` |
 
-- The menu has two links: Products and Cart.
+- The menu has three links: Products, Cart and Orders.
 - Pages use static server rendering. Every action is a form post followed by a redirect, so refreshing a page never repeats the action.
 - Forms generated in a loop each need a unique form name, for example `add-{productId}`.
 - Don't use output caching: cart pages must always be current.
 - Checkout is hidden when the cart is empty.
-- An order can be found again only by its link.
 - Web has one typed HTTP client per API.
 
 ## 8. Testing
@@ -185,7 +189,8 @@ If any call fails, checkout fails with an error and nothing is undone.
 - Stock, product images, categories, product detail page, search and paging
 - Creating, editing or deleting products
 - Setting a quantity directly, cart badge and basket expiry
-- Order list, order status, shipping details and cancellation
+- Order status, shipping details and cancellation
+- Paging, sorting options and extra filters in the order list
 - Migrations and data volumes
 - Redis Insight and `.http` files
 - Unit tests

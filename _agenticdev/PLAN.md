@@ -51,6 +51,7 @@ Build the services in this order, and each service's specs in number order. The 
   - `01-order-store.md`
   - `02-create-order.md`
   - `03-get-order.md`
+  - `04-list-orders.md`
 
 **3.3 Basket.Api**
 - Owns: the baskets and the checkout flow.
@@ -82,6 +83,11 @@ All pages use static server rendering, and every action is a form post followed 
 - Add the Ordering client, **Checkout** (hidden when the cart is empty) and `/orders/{id}` with a link back to the products.
 - Touches: Web
 - Verify: build; checkout lands on the order with the right lines, total and UTC date; an unknown ID shows "Order not found".
+
+**5.4 List orders** (`feature/orders-page`)
+- Add `/orders` with the date and total of each order, newest first, a link from each to `/orders/{id}`, and the Orders menu link. Reuse the Ordering client from 5.3.
+- Touches: Web
+- Verify: build; on a fresh run the page shows "No orders yet"; after two checkouts it lists both, newest first, and each link opens the right order.
 
 ## 6. End-to-end verification
 
