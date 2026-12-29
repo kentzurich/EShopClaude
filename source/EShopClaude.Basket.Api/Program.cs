@@ -44,7 +44,7 @@ app.MapGet("/baskets/{userId}", async (string userId, IDistributedCache cache, C
     return response;
 });
 
-app.MapPost("/baskets/{userId}/items",async (string userId, AddItemRequest request, IDistributedCache cache) =>
+app.MapPost("/baskets/{userId}/items", async (string userId, AddItemRequest request, IDistributedCache cache) =>
 {
     var basket = await LoadBasketAsync(cache, userId);
 
