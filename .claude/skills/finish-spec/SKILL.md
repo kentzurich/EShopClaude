@@ -1,9 +1,8 @@
 ---
 name: finish-spec
-description: Finish one started spec. Implements it on its feature branch, verifies it, marks it Done, then merges it into main after confirmation.
+description: Finish one started spec. Implements it on its feature branch, verifies it, marks it Done, then merges it into main after confirmation. Use only when the user types /finish-spec or /auto-spec calls it, never on your own judgment.
 argument-hint: '<service> <NN>'
 arguments: [service, nn]
-disable-model-invocation: true
 allowed-tools:
   - Read
   - Write
