@@ -81,7 +81,7 @@ Names and prices are **never stored** here. They come from Catalog.Api each time
 | Endpoint | Body | Success | Error |
 |---|---|---|---|
 | `GET /baskets/{userId}` | none | `200`, basket with names, prices and total | none; an unknown user gets an empty basket |
-| `POST /baskets/{userId}/items` | `{ "productId": 1 }` | `204`; adds the product, or raises its quantity by 1 | none |
+| `POST /baskets/{userId}/items` | `{ "productId": 1 }` | `204`; adds the product, or raises its quantity by 1 | `400` if the body is malformed or has no `productId` |
 | `DELETE /baskets/{userId}/items/{productId}` | none | `204`; removes the whole line | none; also `204` if the line isn't there |
 | `POST /baskets/{userId}/checkout` | none | `200`, `{ "orderId": "..." }` | `400` if the basket is empty |
 
