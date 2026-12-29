@@ -1,6 +1,6 @@
 # basket-api 03: View basket
 
-**Status:** Not started
+**Status:** Done (655d97b94765dd271167689f977c4e79196f20ab)
 
 ## Goal
 
@@ -23,12 +23,12 @@ Show a shopper their basket with current names, prices and a total. Basket.Api s
 
 ## Scope
 
-- [ ] AppHost: `basket-api` references and waits for `catalog-api`.
-- [ ] Typed Catalog client using service discovery (`https+http://catalog-api`), with its own response type.
-- [ ] `GET /baskets/{userId}` returns `200` with `items` (`productId`, `productName`, `unitPrice`, `quantity`) and `total`.
-- [ ] Make one `GET /products/{id}` call per line.
-- [ ] An unknown user gets `200` with an empty basket and total 0.
-- [ ] If any Catalog.Api call fails, including with `404` for an unknown product, the view fails with `500`.
+- [x] AppHost: `basket-api` references and waits for `catalog-api`.
+- [x] Typed Catalog client using service discovery (`https+http://catalog-api`), with its own response type.
+- [x] `GET /baskets/{userId}` returns `200` with `items` (`productId`, `productName`, `unitPrice`, `quantity`) and `total`.
+- [x] Make one `GET /products/{id}` call per line.
+- [x] An unknown user gets `200` with an empty basket and total 0.
+- [x] If any Catalog.Api call fails, including with `404` for an unknown product, the view fails with `500`.
 
 ## Response
 
@@ -94,10 +94,10 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the checks in order, in the same PowerShell window and on a fresh `aspire run`, so that Redis starts empty and the catalog has its seeded prices.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] `curl.exe -i http://localhost:5472/health` returns `200` and `Healthy`.
-- [ ] Define two helpers. The last two lines print exactly one container name and `PONG`:
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] `curl.exe -i http://localhost:5472/health` returns `200` and `Healthy`.
+- [x] Define two helpers. The last two lines print exactly one container name and `PONG`:
 
   ```powershell
   function Add-TestItem($user, $productId) {
@@ -111,20 +111,20 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   Invoke-Redis PING
   ```
 
-- [ ] `curl.exe -i http://localhost:5472/baskets/cart-b` returns `200` and `{"items":[],"total":0}` for a user without a basket, and `Invoke-Redis EXISTS basket:cart-b` prints `0`.
-- [ ] Running `Add-TestItem 'cart-a' 1` twice and then `Add-TestItem 'cart-a' 2` once prints `204` each time, and `curl.exe -i http://localhost:5472/baskets/cart-a` returns `200`, `Content-Type: application/json` and:
+- [x] `curl.exe -i http://localhost:5472/baskets/cart-b` returns `200` and `{"items":[],"total":0}` for a user without a basket, and `Invoke-Redis EXISTS basket:cart-b` prints `0`.
+- [x] Running `Add-TestItem 'cart-a' 1` twice and then `Add-TestItem 'cart-a' 2` once prints `204` each time, and `curl.exe -i http://localhost:5472/baskets/cart-a` returns `200`, `Content-Type: application/json` and:
 
   ```json
   {"items":[{"productId":1,"productName":"Mechanical Keyboard","unitPrice":89.90,"quantity":2},{"productId":2,"productName":"Wireless Mouse","unitPrice":39.50,"quantity":1}],"total":219.30}
   ```
 
-- [ ] On the dashboard's Traces page, the newest `basket-api` trace for `GET /baskets/{userId}` contains exactly two calls to `catalog-api`: one to `/products/1` and one to `/products/2`.
-- [ ] `Invoke-Redis HGET basket:cart-a data` prints only IDs and quantities: `{"items":[{"productId":1,"quantity":2},{"productId":2,"quantity":1}]}`.
-- [ ] Prices are current. In pgAdmin's Query Tool, connected to `catalogdb`, run `UPDATE "Products" SET "Price" = 99.90 WHERE "Id" = 1;`. Then `curl.exe http://localhost:5472/baskets/cart-a` shows `"unitPrice":99.90` for product 1 and `"total":239.30`.
-- [ ] `Add-TestItem 'cart-c' 9999` prints `204`, and `curl.exe -i http://localhost:5472/baskets/cart-c` returns `500` and `Content-Type: application/problem+json`.
-- [ ] Stop `catalog-api` in the dashboard. `curl.exe -i http://localhost:5472/baskets/cart-a` returns `500`, possibly after up to 30 seconds of retries, and `curl.exe -i http://localhost:5472/baskets/cart-b` still returns `200` and `{"items":[],"total":0}`.
-- [ ] Start `catalog-api` again in the dashboard. Once it is healthy, `curl.exe -i http://localhost:5472/baskets/cart-a` returns `200` again. If the circuit breaker is still open, wait a few seconds and repeat.
-- [ ] `Select-String -Path source/EShopClaude.Basket.Api/*.cs -Pattern demo` prints nothing.
+- [x] On the dashboard's Traces page, the newest `basket-api` trace for `GET /baskets/{userId}` contains exactly two calls to `catalog-api`: one to `/products/1` and one to `/products/2`.
+- [x] `Invoke-Redis HGET basket:cart-a data` prints only IDs and quantities: `{"items":[{"productId":1,"quantity":2},{"productId":2,"quantity":1}]}`.
+- [x] Prices are current. In pgAdmin's Query Tool, connected to `catalogdb`, run `UPDATE "Products" SET "Price" = 99.90 WHERE "Id" = 1;`. Then `curl.exe http://localhost:5472/baskets/cart-a` shows `"unitPrice":99.90` for product 1 and `"total":239.30`.
+- [x] `Add-TestItem 'cart-c' 9999` prints `204`, and `curl.exe -i http://localhost:5472/baskets/cart-c` returns `500` and `Content-Type: application/problem+json`.
+- [x] Stop `catalog-api` in the dashboard. `curl.exe -i http://localhost:5472/baskets/cart-a` returns `500`, possibly after up to 30 seconds of retries, and `curl.exe -i http://localhost:5472/baskets/cart-b` still returns `200` and `{"items":[],"total":0}`.
+- [x] Start `catalog-api` again in the dashboard. Once it is healthy, `curl.exe -i http://localhost:5472/baskets/cart-a` returns `200` again. If the circuit breaker is still open, wait a few seconds and repeat.
+- [x] `Select-String -Path source/EShopClaude.Basket.Api/*.cs -Pattern demo` prints nothing.
 
 ## References
 
