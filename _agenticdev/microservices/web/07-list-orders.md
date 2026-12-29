@@ -1,6 +1,6 @@
 # web 07: List orders
 
-**Status:** Not started
+**Status:** Done (97e243c5f620868fd06eff95fae07596791ccef4)
 
 ## Goal
 
@@ -24,12 +24,12 @@ Let the shopper find past orders again. Until now, an order page could be reache
 
 ## Scope
 
-- [ ] The Ordering client can get all orders of the demo user.
-- [ ] `/orders` shows the date in UTC and the total of each order, in the order that Ordering.Api returns them: newest first.
-- [ ] Each order links to `/orders/{id}`. The date is the link.
-- [ ] A shopper without orders sees "No orders yet".
-- [ ] Add the Orders menu link. The menu now has the Products, Cart and Orders links.
-- [ ] Remove the Counter page and its menu link.
+- [x] The Ordering client can get all orders of the demo user.
+- [x] `/orders` shows the date in UTC and the total of each order, in the order that Ordering.Api returns them: newest first.
+- [x] Each order links to `/orders/{id}`. The date is the link.
+- [x] A shopper without orders sees "No orders yet".
+- [x] Add the Orders menu link. The menu now has the Products, Cart and Orders links.
+- [x] Remove the Counter page and its menu link.
 
 ## Response
 
@@ -86,13 +86,13 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the checks in order, on a fresh `aspire run`.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] The Orders menu link opens `https://localhost:7145/orders`, which shows "No orders yet" and no table.
-- [ ] The menu has exactly three links: Products, Cart and Orders.
-- [ ] `curl.exe -k -s -o NUL -w "%{http_code}" https://localhost:7145/counter` prints `404`.
-- [ ] `Get-ChildItem source/EShopClaude.Web/Components -Recurse -File | Select-String counter` prints nothing.
-- [ ] Create two orders through Basket.Api, first for product 1 and then for product 2. The commands print two order IDs:
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] The Orders menu link opens `https://localhost:7145/orders`, which shows "No orders yet" and no table.
+- [x] The menu has exactly three links: Products, Cart and Orders.
+- [x] `curl.exe -k -s -o NUL -w "%{http_code}" https://localhost:7145/counter` prints `404`.
+- [x] `Get-ChildItem source/EShopClaude.Web/Components -Recurse -File | Select-String counter` prints nothing.
+- [x] Create two orders through Basket.Api, first for product 1 and then for product 2. The commands print two order IDs:
 
   ```powershell
   foreach ($productId in 1, 2) {
@@ -101,10 +101,10 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   }
   ```
 
-- [ ] Refreshing `/orders` shows exactly two orders: `$39.50` first, then `$89.90`. Each date is the `createdAt` of that order from `curl.exe "http://localhost:5473/orders?userId=demo"`, to the minute and in the form `12/28/2026 10:15 AM UTC`.
-- [ ] The link of the first order opens the page of the second printed ID, with Wireless Mouse. The link of the second order opens the page of the first printed ID, with Mechanical Keyboard.
-- [ ] On the dashboard's Traces page, in the newest `webfrontend` trace for `GET /orders`, the only call `webfrontend` makes is one `GET` to `ordering-api`.
-- [ ] A failed call is not "No orders yet". Stop `ordering-api` in the dashboard. `curl.exe -k -s -o NUL -w "%{http_code}" https://localhost:7145/orders` prints `500` once the retries have run out. Start `ordering-api` again: a few seconds after it is healthy, `/orders` shows the same two orders.
+- [x] Refreshing `/orders` shows exactly two orders: `$39.50` first, then `$89.90`. Each date is the `createdAt` of that order from `curl.exe "http://localhost:5473/orders?userId=demo"`, to the minute and in the form `12/28/2026 10:15 AM UTC`.
+- [x] The link of the first order opens the page of the second printed ID, with Wireless Mouse. The link of the second order opens the page of the first printed ID, with Mechanical Keyboard.
+- [x] On the dashboard's Traces page, in the newest `webfrontend` trace for `GET /orders`, the only call `webfrontend` makes is one `GET` to `ordering-api`.
+- [x] A failed call is not "No orders yet". Stop `ordering-api` in the dashboard. `curl.exe -k -s -o NUL -w "%{http_code}" https://localhost:7145/orders` prints `500` once the retries have run out. Start `ordering-api` again: a few seconds after it is healthy, `/orders` shows the same two orders.
 
 ## References
 
