@@ -1,6 +1,6 @@
 # web 05: View order
 
-**Status:** Not started
+**Status:** Done (97a0c903fb1e2bfff449dc2d56fdf414eca19eaa)
 
 ## Goal
 
@@ -22,11 +22,11 @@ Show the shopper one order as it was charged. The page comes before the **Checko
 
 ## Scope
 
-- [ ] AppHost: `webfrontend` references and waits for `ordering-api`.
-- [ ] Typed Ordering client using service discovery (`https+http://ordering-api`), with its own response types.
-- [ ] `/orders/{id}` shows the order ID, the date in UTC, every line (name, unit price and quantity) and the total that Ordering.Api returns.
-- [ ] An unknown ID shows "Order not found", with status `404`.
-- [ ] The page links back to the products with a **Continue shopping** link, also when the order is not found.
+- [x] AppHost: `webfrontend` references and waits for `ordering-api`.
+- [x] Typed Ordering client using service discovery (`https+http://ordering-api`), with its own response types.
+- [x] `/orders/{id}` shows the order ID, the date in UTC, every line (name, unit price and quantity) and the total that Ordering.Api returns.
+- [x] An unknown ID shows "Order not found", with status `404`.
+- [x] The page links back to the products with a **Continue shopping** link, also when the order is not found.
 
 ## Response
 
@@ -88,10 +88,10 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the checks in order, on a fresh `aspire run` and in the same PowerShell window, because later checks use `$orderId`.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] In the dashboard, the details of `webfrontend` show references to `catalog-api`, `basket-api` and `ordering-api`.
-- [ ] Create an order through Basket.Api. The last line prints a URL that ends in a GUID:
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] In the dashboard, the details of `webfrontend` show references to `catalog-api`, `basket-api` and `ordering-api`.
+- [x] Create an order through Basket.Api. The last line prints a URL that ends in a GUID:
 
   ```powershell
   foreach ($productId in 1, 1, 2) {
@@ -101,14 +101,14 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   "https://localhost:7145/orders/$orderId"
   ```
 
-- [ ] Opening that URL shows the same ID, Mechanical Keyboard at `$89.90` with quantity 2, Wireless Mouse at `$39.50` with quantity 1, and a total of `$219.30`. The date is the `createdAt` from `curl.exe "http://localhost:5473/orders/$orderId"`, to the minute and in the form `12/28/2026 10:15 AM UTC`.
-- [ ] The page shows what was charged. In pgAdmin's Query Tool, connected to `catalogdb`, run `UPDATE "Products" SET "Price" = 99.90 WHERE "Id" = 1;`. After a refresh, the order still shows `$89.90` and `$219.30`.
-- [ ] On the dashboard's Traces page, in the newest `webfrontend` trace for that page, the only call `webfrontend` makes is one `GET` to `ordering-api`. The trace doesn't include `catalog-api`.
-- [ ] The **Continue shopping** link on the page opens the Products page at `/`.
-- [ ] `https://localhost:7145/orders/00000000-0000-0000-0000-000000000000` shows "Order not found", and its **Continue shopping** link opens the Products page.
-- [ ] `curl.exe -k -s -o NUL -w "%{http_code}" https://localhost:7145/orders/00000000-0000-0000-0000-000000000000` prints `404`.
-- [ ] `curl.exe -k -s -o NUL -w "%{http_code}" https://localhost:7145/orders/abc` prints `404`.
-- [ ] A failed call is not "Order not found". Stop `ordering-api` in the dashboard. `curl.exe -k -s -o NUL -w "%{http_code}" "https://localhost:7145/orders/$orderId"` prints `500` once the retries have run out. Start `ordering-api` again: a few seconds after it is healthy, the order page shows the same order.
+- [x] Opening that URL shows the same ID, Mechanical Keyboard at `$89.90` with quantity 2, Wireless Mouse at `$39.50` with quantity 1, and a total of `$219.30`. The date is the `createdAt` from `curl.exe "http://localhost:5473/orders/$orderId"`, to the minute and in the form `12/28/2026 10:15 AM UTC`.
+- [x] The page shows what was charged. In pgAdmin's Query Tool, connected to `catalogdb`, run `UPDATE "Products" SET "Price" = 99.90 WHERE "Id" = 1;`. After a refresh, the order still shows `$89.90` and `$219.30`.
+- [x] On the dashboard's Traces page, in the newest `webfrontend` trace for that page, the only call `webfrontend` makes is one `GET` to `ordering-api`. The trace doesn't include `catalog-api`.
+- [x] The **Continue shopping** link on the page opens the Products page at `/`.
+- [x] `https://localhost:7145/orders/00000000-0000-0000-0000-000000000000` shows "Order not found", and its **Continue shopping** link opens the Products page.
+- [x] `curl.exe -k -s -o NUL -w "%{http_code}" https://localhost:7145/orders/00000000-0000-0000-0000-000000000000` prints `404`.
+- [x] `curl.exe -k -s -o NUL -w "%{http_code}" https://localhost:7145/orders/abc` prints `404`.
+- [x] A failed call is not "Order not found". Stop `ordering-api` in the dashboard. `curl.exe -k -s -o NUL -w "%{http_code}" "https://localhost:7145/orders/$orderId"` prints `500` once the retries have run out. Start `ordering-api` again: a few seconds after it is healthy, the order page shows the same order.
 
 ## References
 
