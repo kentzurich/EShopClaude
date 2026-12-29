@@ -2,7 +2,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 
 var postgres = builder.AddPostgres("postgres").WithPgAdmin();
 var catalogdb = postgres.AddDatabase("catalogdb");
-postgres.AddDatabase("orderingdb");
+var orderingdb = postgres.AddDatabase("orderingdb");
 
 builder.AddRedis("redis");
 
@@ -15,6 +15,8 @@ builder.AddDotnetProject("basket-api", "../EShopClaude.Basket.Api/EShopClaude.Ba
     .WithHttpHealthCheck("/health");
 
 builder.AddDotnetProject("ordering-api", "../EShopClaude.Ordering.Api/EShopClaude.Ordering.Api.csproj")
+    .WithReference(orderingdb)
+    .WaitFor(orderingdb)
     .WithHttpHealthCheck("/health");
 
 builder.AddDotnetProject("webfrontend", "../EShopClaude.Web/EShopClaude.Web.csproj")
