@@ -67,27 +67,26 @@ Now part of step 3.3, in specs `03-view-basket.md` and `04-checkout.md`.
 
 ## 5. Storefront (Web)
 
-All pages use static server rendering, and every action is a form post followed by a redirect.
+Build the storefront like a fourth service, with its specs in number order. The specs hold the scope and checks, with one branch per spec. Branch names and status are in the [specs README](microservices/README.md).
 
-**5.1 List products** (`feature/products-page`)
-- Add the Catalog client, and make `/` the Products page. Name the menu link Products.
-- Touches: Web
-- Verify: build; the browser shows every seeded product with its description and US dollar price.
+- Owns: the pages and the `"demo"` user constant. It calls the three services and never changes them.
+- All pages use static server rendering, and every action is a form post followed by a redirect.
+- The specs are in [microservices/web/](microservices/web/).
 
-**5.2 Use the cart** (`feature/cart-page`)
-- Add the Basket client, the `"demo"` user constant, **Add to cart** with a unique form name per product, `/cart` with **Remove**, and the Cart menu link.
-- Touches: Web
-- Verify: build; in the browser, add twice, remove, and see "Your cart is empty"; refreshing never repeats an action.
+**5.1 List products**
+- `01-list-products.md`
 
-**5.3 Check out and see the order** (`feature/order-page`)
-- Add the Ordering client, **Checkout** (hidden when the cart is empty) and `/orders/{id}` with a link back to the products.
-- Touches: Web
-- Verify: build; checkout lands on the order with the right lines, total and UTC date; an unknown ID shows "Order not found".
+**5.2 Use the cart**
+- `02-view-cart.md`
+- `03-add-to-cart.md`
+- `04-remove-from-cart.md`
 
-**5.4 List orders** (`feature/orders-page`)
-- Add `/orders` with the date and total of each order, newest first, a link from each to `/orders/{id}`, and the Orders menu link. Reuse the Ordering client from 5.3.
-- Touches: Web
-- Verify: build; on a fresh run the page shows "No orders yet"; after two checkouts it lists both, newest first, and each link opens the right order.
+**5.3 Check out and see the order**
+- `05-view-order.md`
+- `06-checkout.md`
+
+**5.4 List orders**
+- `07-list-orders.md`
 
 ## 6. End-to-end verification
 
