@@ -1,0 +1,38 @@
+@page "/orders"
+@inject OrderingClient Ordering
+
+<PageTitle>Orders</PageTitle>
+
+<h1>Orders</h1>
+
+@if (orders.Count == 0)
+{
+    <p>No orders yet</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in orders)
+            {
+                <tr>
+                    <td><a href="/orders/@order.Id">@order.CreatedAt.ToString("g") UTC</a></td>
+                    <td>@order.Total.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<Order> orders = [];
+
+    protected override async Task OnInitializedAsync() =>
+        orders = await Ordering.GetOrdersAsync();
+}

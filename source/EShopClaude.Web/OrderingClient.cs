@@ -17,4 +17,8 @@ public class OrderingClient(HttpClient http)
         response.EnsureSuccessStatusCode();
         return await response.Content.ReadFromJsonAsync<Order>();
     }
+
+    // Throws on any unsuccessful response, so the page fails instead of showing an empty list.
+    public async Task<List<Order>> GetOrdersAsync() =>
+        (await http.GetFromJsonAsync<List<Order>>($"/orders?userId={DemoUser.Id}"))!;
 }
