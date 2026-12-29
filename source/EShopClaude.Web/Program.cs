@@ -1,4 +1,9 @@
+using System.Globalization;
+using EShopClaude.Web;
 using EShopClaude.Web.Components;
+
+// Prices are in US dollars, whatever the culture of the machine.
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("en-US");
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +13,7 @@ builder.AddServiceDefaults();
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+builder.Services.AddHttpClient<CatalogClient>(client => client.BaseAddress = new("https+http://catalog-api"));
 
 var app = builder.Build();
 

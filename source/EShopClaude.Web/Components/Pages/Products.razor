@@ -1,0 +1,33 @@
+@page "/"
+@inject CatalogClient Catalog
+
+<PageTitle>Products</PageTitle>
+
+<h1>Products</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in products)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Description</td>
+                <td>@product.Price.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<CatalogProduct> products = [];
+
+    protected override async Task OnInitializedAsync() =>
+        products = await Catalog.GetProductsAsync();
+}
