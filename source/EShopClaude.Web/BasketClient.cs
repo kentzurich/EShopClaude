@@ -19,4 +19,12 @@ public class BasketClient(HttpClient http)
         var response = await http.DeleteAsync($"/baskets/{DemoUser.Id}/items/{productId}");
         response.EnsureSuccessStatusCode();
     }
+
+    // Returns the order ID. Throws on any unsuccessful response, so a failed checkout never redirects to an order.
+    public async Task<Guid> CheckoutAsync()
+    {
+        var response = await http.PostAsync($"/baskets/{DemoUser.Id}/checkout", null);
+        response.EnsureSuccessStatusCode();
+        return (await response.Content.ReadFromJsonAsync<CheckoutResponse>())!.OrderId;
+    }
 }

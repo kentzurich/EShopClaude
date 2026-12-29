@@ -23,5 +23,5 @@ These specs replace steps 2.2, 3.1, 3.2, 3.3, 4.1, 4.2 and 5.1 to 5.4 of [PLAN.m
 | web | [03: Add to cart](web/03-add-to-cart.md) | `feature/web-03-add-to-cart` | Done (ea280b93eb4c7984197dea5a35499f34884b6cf2) |
 | web | [04: Remove from cart](web/04-remove-from-cart.md) | `feature/web-04-remove-from-cart` | Done (474f9247b98e627fb63c94682eed9c5bb3643f69) |
 | web | [05: View order](web/05-view-order.md) | `feature/web-05-view-order` | Done (97a0c903fb1e2bfff449dc2d56fdf414eca19eaa) |
-| web | [06: Checkout](web/06-checkout.md) | `feature/web-06-checkout` | Not started |
+| web | [06: Checkout](web/06-checkout.md) | `feature/web-06-checkout` | Done (c86e3322194b007052ae199f495d38a24ba3261d) |
 | web | [07: List orders](web/07-list-orders.md) | `feature/web-07-list-orders` | Not started |

@@ -45,6 +45,11 @@ else
             </tr>
         </tfoot>
     </table>
+
+    <form method="post" @formname="checkout" @onsubmit="CheckoutAsync">
+        <AntiforgeryToken />
+        <button type="submit" class="btn btn-primary">Checkout</button>
+    </form>
 }
 
 @code {
@@ -57,5 +62,11 @@ else
     {
         await Baskets.RemoveItemAsync(productId);
         Navigation.NavigateTo("/cart");
+    }
+
+    private async Task CheckoutAsync()
+    {
+        var orderId = await Baskets.CheckoutAsync();
+        Navigation.NavigateTo($"/orders/{orderId}");
     }
 }
