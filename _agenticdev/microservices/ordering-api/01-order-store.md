@@ -1,6 +1,6 @@
 # ordering-api 01: Order store
 
-**Status:** Not started
+**Status:** Done (0efb4e7b2f4d8edecebdb21e25ac0f8939e723a7)
 
 ## Goal
 
@@ -19,11 +19,11 @@ Nothing.
 
 ## Scope
 
-- [ ] `Order` entity: `Id` (GUID), `UserId`, `CreatedAt` (UTC), `Total` (decimal, stored with two decimals), `Lines`.
-- [ ] `OrderLine` type, owned by `Order`: `ProductId` (int), `ProductName`, `UnitPrice` (decimal, stored with two decimals), `Quantity` (int).
-- [ ] EF Core context, connected to `orderingdb`.
-- [ ] `EnsureCreated` at startup.
-- [ ] AppHost: `ordering-api` references and waits for `orderingdb`.
+- [x] `Order` entity: `Id` (GUID), `UserId`, `CreatedAt` (UTC), `Total` (decimal, stored with two decimals), `Lines`.
+- [x] `OrderLine` type, owned by `Order`: `ProductId` (int), `ProductName`, `UnitPrice` (decimal, stored with two decimals), `Quantity` (int).
+- [x] EF Core context, connected to `orderingdb`.
+- [x] `EnsureCreated` at startup.
+- [x] AppHost: `ordering-api` references and waits for `orderingdb`.
 
 ## Data model
 
@@ -82,10 +82,10 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the SQL in pgAdmin's Query Tool, connected to `orderingdb`.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] `curl.exe -i http://localhost:5473/health` returns `200` and `Healthy`.
-- [ ] The database has exactly the two tables and ten columns of the data model:
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] `curl.exe -i http://localhost:5473/health` returns `200` and `Healthy`.
+- [x] The database has exactly the two tables and ten columns of the data model:
 
   ```sql
   SELECT table_name, column_name, data_type, is_nullable, numeric_precision, numeric_scale, is_identity
@@ -107,7 +107,7 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   | Orders | Total | numeric | NO | 18 | 2 | NO |
   | Orders | UserId | text | NO | null | null | NO |
 
-- [ ] The keys match the data model, and the only foreign key links the lines to their order:
+- [x] The keys match the data model, and the only foreign key links the lines to their order:
 
   ```sql
   SELECT conrelid::regclass::text AS table_name, pg_get_constraintdef(oid) AS definition
@@ -122,9 +122,9 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   | "OrderLines" | PRIMARY KEY ("OrderId", "Id") |
   | "Orders" | PRIMARY KEY ("Id") |
 
-- [ ] Both tables are empty: `SELECT (SELECT count(*) FROM "Orders") AS orders, (SELECT count(*) FROM "OrderLines") AS lines;` returns `0` and `0`.
-- [ ] After stopping the AppHost with Ctrl+C and running it again, the health, column, key and count checks give the same results.
-- [ ] `Select-String -Path source/EShopClaude.Ordering.Api/appsettings*.json -Pattern ConnectionStrings` prints nothing.
+- [x] Both tables are empty: `SELECT (SELECT count(*) FROM "Orders") AS orders, (SELECT count(*) FROM "OrderLines") AS lines;` returns `0` and `0`.
+- [x] After stopping the AppHost with Ctrl+C and running it again, the health, column, key and count checks give the same results.
+- [x] `Select-String -Path source/EShopClaude.Ordering.Api/appsettings*.json -Pattern ConnectionStrings` prints nothing.
 
 ## References
 
