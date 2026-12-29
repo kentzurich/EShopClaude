@@ -1,6 +1,6 @@
 # basket-api 01: Add item
 
-**Status:** Not started
+**Status:** Done (18695187954221b0be4a5e6c824e05e0bc7e5080)
 
 ## Goal
 
@@ -20,11 +20,11 @@ Nothing.
 
 ## Scope
 
-- [ ] AppHost: `basket-api` references and waits for `redis`.
-- [ ] Connect `IDistributedCache` to `redis`.
-- [ ] Store each basket as JSON under the key `basket:{userId}`, with product IDs and quantities only and no expiry.
-- [ ] `POST /baskets/{userId}/items` with `{ "productId": 1 }` adds the product, or raises its quantity by 1, and returns `204`.
-- [ ] A malformed body, or one without `productId`, returns `400` and stores nothing.
+- [x] AppHost: `basket-api` references and waits for `redis`.
+- [x] Connect `IDistributedCache` to `redis`.
+- [x] Store each basket as JSON under the key `basket:{userId}`, with product IDs and quantities only and no expiry.
+- [x] `POST /baskets/{userId}/items` with `{ "productId": 1 }` adds the product, or raises its quantity by 1, and returns `204`.
+- [x] A malformed body, or one without `productId`, returns `400` and stores nothing.
 
 ## Data model
 
@@ -86,10 +86,10 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the checks in order, in the same PowerShell window and on a fresh `aspire run`, so that Redis starts empty.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] `curl.exe -i http://localhost:5472/health` returns `200` and `Healthy`.
-- [ ] Define two helpers. The last two lines print exactly one container name and `PONG`:
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] `curl.exe -i http://localhost:5472/health` returns `200` and `Healthy`.
+- [x] Define two helpers. The last two lines print exactly one container name and `PONG`:
 
   ```powershell
   function Add-TestItem($user, $productId) {
@@ -103,30 +103,30 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   Invoke-Redis PING
   ```
 
-- [ ] Running `Add-TestItem 'cart-a' 1` twice prints `204` both times, and `Invoke-Redis HGET basket:cart-a data` prints one line with quantity 2:
+- [x] Running `Add-TestItem 'cart-a' 1` twice prints `204` both times, and `Invoke-Redis HGET basket:cart-a data` prints one line with quantity 2:
 
   ```json
   {"items":[{"productId":1,"quantity":2}]}
   ```
 
-- [ ] `Add-TestItem 'cart-a' 2` prints `204`, and `Invoke-Redis HGET basket:cart-a data` prints a second line:
+- [x] `Add-TestItem 'cart-a' 2` prints `204`, and `Invoke-Redis HGET basket:cart-a data` prints a second line:
 
   ```json
   {"items":[{"productId":1,"quantity":2},{"productId":2,"quantity":1}]}
   ```
 
-- [ ] `Add-TestItem 'cart-b' 9999` prints `204`, although product 9999 is not in the catalog. `Invoke-Redis HGET basket:cart-b data` prints `{"items":[{"productId":9999,"quantity":1}]}`, and `basket:cart-a` is unchanged.
-- [ ] `Invoke-Redis TTL basket:cart-a` prints `-1` (no expiry).
-- [ ] Both of these return `400`, the first for a missing `productId` and the second for malformed JSON:
+- [x] `Add-TestItem 'cart-b' 9999` prints `204`, although product 9999 is not in the catalog. `Invoke-Redis HGET basket:cart-b data` prints `{"items":[{"productId":9999,"quantity":1}]}`, and `basket:cart-a` is unchanged.
+- [x] `Invoke-Redis TTL basket:cart-a` prints `-1` (no expiry).
+- [x] Both of these return `400`, the first for a missing `productId` and the second for malformed JSON:
 
   ```powershell
   curl.exe -i -X POST -H "Content-Type: application/json" -d '{}' http://localhost:5472/baskets/cart-c/items
   curl.exe -i -X POST -H "Content-Type: application/json" -d '{' http://localhost:5472/baskets/cart-c/items
   ```
 
-- [ ] `Invoke-Redis EXISTS basket:cart-c` prints `0`, so the bad requests stored nothing.
-- [ ] `Select-String -Path source/EShopClaude.Basket.Api/appsettings*.json -Pattern ConnectionStrings` prints nothing.
-- [ ] `Select-String -Path source/EShopClaude.Basket.Api/*.cs -Pattern demo` prints nothing.
+- [x] `Invoke-Redis EXISTS basket:cart-c` prints `0`, so the bad requests stored nothing.
+- [x] `Select-String -Path source/EShopClaude.Basket.Api/appsettings*.json -Pattern ConnectionStrings` prints nothing.
+- [x] `Select-String -Path source/EShopClaude.Basket.Api/*.cs -Pattern demo` prints nothing.
 
 ## References
 
