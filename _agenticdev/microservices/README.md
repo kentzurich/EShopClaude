@@ -13,7 +13,7 @@ These specs replace steps 2.2, 3.1, 3.2, 3.3, 4.1 and 4.2 of [PLAN.md](../PLAN.m
 | ordering-api | [01: Order store](ordering-api/01-order-store.md) | `feature/ordering-api-01-order-store` | Done (0efb4e7b2f4d8edecebdb21e25ac0f8939e723a7) |
 | ordering-api | [02: Create order](ordering-api/02-create-order.md) | `feature/ordering-api-02-create-order` | Done (d3ecbe8d7268481d60b782d16e8da4b77542ffe0) |
 | ordering-api | [03: Get order](ordering-api/03-get-order.md) | `feature/ordering-api-03-get-order` | Done (077c29a355b96633a34b7c04e10a3edf62002bc2) |
-| ordering-api | [04: List orders](ordering-api/04-list-orders.md) | `feature/ordering-api-04-list-orders` | Not started |
+| ordering-api | [04: List orders](ordering-api/04-list-orders.md) | `feature/ordering-api-04-list-orders` | Done (fb9fbbc841686605e459f8f0e77c3e86949b17d3) |
 | basket-api | [01: Add item](basket-api/01-add-item.md) | `feature/basket-api-01-add-item` | Not started |
 | basket-api | [02: Remove item](basket-api/02-remove-item.md) | `feature/basket-api-02-remove-item` | Not started |
 | basket-api | [03: View basket](basket-api/03-view-basket.md) | `feature/basket-api-03-view-basket` | Not started |

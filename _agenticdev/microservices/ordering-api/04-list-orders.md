@@ -1,6 +1,6 @@
 # ordering-api 04: List orders
 
-**Status:** Not started
+**Status:** Done (fb9fbbc841686605e459f8f0e77c3e86949b17d3)
 
 ## Goal
 
@@ -20,10 +20,10 @@ Let callers get every order of one user in one call, which the storefront's Orde
 
 ## Scope
 
-- [ ] `GET /orders?userId={userId}` returns `200` with an array of that user's orders, newest first.
-- [ ] Each order has the same shape as in `GET /orders/{id}`, including its lines.
-- [ ] A user with no orders gets `200` with an empty array.
-- [ ] A missing `userId` returns `400`.
+- [x] `GET /orders?userId={userId}` returns `200` with an array of that user's orders, newest first.
+- [x] Each order has the same shape as in `GET /orders/{id}`, including its lines.
+- [x] A user with no orders gets `200` with an empty array.
+- [x] A missing `userId` returns `400`.
 
 ## Response
 
@@ -80,9 +80,9 @@ On completion, also update the status in this file and in `_agenticdev/microserv
 
 Run the commands from the repository root in PowerShell, with Docker running. Run the checks in order, in the same PowerShell window and only once per `aspire run`, because later checks use the orders created here.
 
-- [ ] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
-- [ ] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
-- [ ] Create two orders for `list-a` and one for `list-b`. Each call prints an ID:
+- [x] `dotnet build source/EShopClaude.sln` ends with `0 Error(s)`.
+- [x] `aspire run --apphost source/EShopClaude.AppHost/EShopClaude.AppHost.csproj` starts the app, and the dashboard shows every resource running and healthy.
+- [x] Create two orders for `list-a` and one for `list-b`. Each call prints an ID:
 
   ```powershell
   function New-TestOrder($user, $lines) {
@@ -95,14 +95,14 @@ Run the commands from the repository root in PowerShell, with Docker running. Ru
   $a1; $b1; $a2
   ```
 
-- [ ] `curl.exe -i "http://localhost:5473/orders?userId=list-a"` returns `200`, `Content-Type: application/json` and exactly two orders:
+- [x] `curl.exe -i "http://localhost:5473/orders?userId=list-a"` returns `200`, `Content-Type: application/json` and exactly two orders:
   - The first has the ID in `$a2`, `total` `10.00` and only the `Newest order` line.
   - The second has the ID in `$a1`, `total` `253.30` and its two lines, in any order.
   - Both have only the fields `id`, `userId`, `createdAt`, `total` and `lines`, and `userId` is `list-a`.
-- [ ] `curl.exe "http://localhost:5473/orders?userId=list-b"` returns exactly one order, with the ID in `$b1` and `total` `5.00`.
-- [ ] `curl.exe -i "http://localhost:5473/orders?userId=nobody"` returns `200` and `[]`.
-- [ ] `curl.exe -i http://localhost:5473/orders` returns `400`.
-- [ ] `curl.exe -i "http://localhost:5473/orders/$a1"` still returns `200` and that single order.
+- [x] `curl.exe "http://localhost:5473/orders?userId=list-b"` returns exactly one order, with the ID in `$b1` and `total` `5.00`.
+- [x] `curl.exe -i "http://localhost:5473/orders?userId=nobody"` returns `200` and `[]`.
+- [x] `curl.exe -i http://localhost:5473/orders` returns `400`.
+- [x] `curl.exe -i "http://localhost:5473/orders/$a1"` still returns `200` and that single order.
 
 ## References
 
